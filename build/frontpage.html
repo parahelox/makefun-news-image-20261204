@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1024, initial-scale=1.0">
+<title>The World Today — Friday, 4 December 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F5EFE4;
+    --paper-deep: #EAE1D0;
+    --ink: #121720;
+    --ink-soft: #2B3340;
+    --ink-muted: #5C5549;
+    --rule: #C5BAA4;
+    --crimson: #C43125;
+    --crimson-dark: #9B2219;
+    --navy: #142B42;
+    --teal: #175C6B;
+    --gold: #C8841B;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 1024px;
+    height: 1024px;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', 'DejaVu Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  .page {
+    position: relative;
+    width: 1024px;
+    height: 1024px;
+    padding: 20px 22px 18px 22px;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255,252,245,0.65) 0%, rgba(245,239,228,0) 48%),
+      linear-gradient(180deg, #F7F2E8 0%, #F3ECE0 100%);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Subtle outer archival framing */
+  .page::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(20, 23, 32, 0.16);
+    pointer-events: none;
+  }
+
+  /* ================= MASTHEAD ================= */
+  .masthead {
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  .masthead-top-rule {
+    height: 5px;
+    background: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .masthead-sub-rule {
+    height: 1px;
+    background: var(--ink);
+    margin-bottom: 7px;
+  }
+
+  .masthead-title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 2px 6px 2px;
+  }
+
+  .mast-side {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    width: 210px;
+  }
+
+  .mast-side.right {
+    text-align: right;
+  }
+
+  .mast-title {
+    font-family: 'Playfair Display', 'DejaVu Serif', Georgia, serif;
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    text-align: center;
+  }
+
+  .date-ribbon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    height: 36px;
+    background: var(--ink);
+    color: #FBF8F1;
+    border-top: 2px solid var(--crimson);
+  }
+
+  .date-ribbon .diamond {
+    width: 7px;
+    height: 7px;
+    background: var(--crimson);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .date-text {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  /* ================= UPPER HERO BAND ================= */
+  .hero-band {
+    display: grid;
+    grid-template-columns: 570px 1px 385px;
+    column-gap: 12px;
+    margin-top: 12px;
+    height: 372px;
+    flex: 0 0 372px;
+  }
+
+  .v-rule {
+    background: var(--rule);
+    width: 1px;
+    height: 100%;
+  }
+
+  .hero-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .art-frame {
+    position: relative;
+    border: 1.5px solid var(--ink);
+    overflow: hidden;
+    background: #102033;
+    flex-shrink: 0;
+  }
+
+  .hero-art {
+    width: 100%;
+    height: 244px;
+  }
+
+  .hero-copy {
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    flex: 1;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .eyebrow .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .eyebrow.crimson { color: var(--crimson-dark); }
+  .eyebrow.crimson .dot { background: var(--crimson); }
+  .eyebrow.navy { color: var(--navy); }
+  .eyebrow.navy .dot { background: var(--navy); }
+  .eyebrow.teal { color: var(--teal); }
+  .eyebrow.teal .dot { background: var(--teal); }
+  .eyebrow.gold { color: #96600C; }
+  .eyebrow.gold .dot { background: var(--gold); }
+
+  .hero-headline {
+    font-family: 'Playfair Display', 'DejaVu Serif', Georgia, serif;
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .colead-headline {
+    font-family: 'Playfair Display', 'DejaVu Serif', Georgia, serif;
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .hero-deck {
+    font-size: 15.5px;
+    font-weight: 500;
+    line-height: 1.33;
+    color: var(--ink-soft);
+  }
+
+  /* ================= SECTION DIVIDERS ================= */
+  .double-divider {
+    margin: 11px 0 11px 0;
+    flex: 0 0 auto;
+  }
+
+  .double-divider .thick {
+    height: 2.5px;
+    background: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .double-divider .thin {
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .single-divider {
+    height: 1px;
+    background: var(--rule);
+    margin: 12px 0 12px 0;
+    flex: 0 0 auto;
+  }
+
+  /* ================= LOWER 2x2 GRID ================= */
+  .grid-row {
+    display: grid;
+    grid-template-columns: 477px 1px 478px;
+    column-gap: 12px;
+    height: 218px;
+    flex: 0 0 218px;
+  }
+
+  .story-card {
+    display: grid;
+    grid-template-columns: 196px 1fr;
+    column-gap: 14px;
+    height: 100%;
+    align-items: stretch;
+  }
+
+  .square-art {
+    width: 196px;
+    height: 218px;
+  }
+
+  .story-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2px 0 2px 0;
+  }
+
+  .story-headline {
+    font-family: 'Playfair Display', 'DejaVu Serif', Georgia, serif;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+    margin-bottom: 7px;
+  }
+
+  .accent-bar {
+    width: 34px;
+    height: 2.5px;
+    margin-bottom: 7px;
+  }
+
+  .story-deck {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.34;
+    color: var(--ink-soft);
+  }
+
+  .stat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    margin-top: 6px;
+    padding: 4px 9px;
+    background: #E6DCC9;
+    border-left: 3.5px solid var(--ink);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.8px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+
+  .stat-chip.crimson { border-left-color: var(--crimson); }
+  .stat-chip.gold { border-left-color: var(--gold); }
+  .stat-chip.teal { border-left-color: var(--teal); }
+  .stat-chip.navy { border-left-color: var(--navy); }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ==================== MASTHEAD ==================== -->
+  <header class="masthead">
+    <div class="masthead-top-rule"></div>
+    <div class="masthead-sub-rule"></div>
+    <div class="masthead-title-row">
+      <div class="mast-side">GLOBAL EDITION</div>
+      <h1 class="mast-title">THE WORLD TODAY</h1>
+      <div class="mast-side right">SIX REGIONS · ONE DAY</div>
+    </div>
+    <div class="date-ribbon">
+      <span class="diamond"></span>
+      <div class="date-text">FRIDAY, 4 DECEMBER 2026</div>
+      <span class="diamond"></span>
+    </div>
+  </header>
+
+  <!-- ==================== UPPER HERO BAND ==================== -->
+  <section class="hero-band">
+
+    <!-- STORY 1 (LEAD HERO): EUROPE — RUSSIA SHADOW FLEET SUMMIT -->
+    <article class="hero-card">
+      <div class="art-frame hero-art">
+        <svg viewBox="0 0 570 244" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="seaSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#091625"/>
+              <stop offset="58%" stop-color="#14324C"/>
+              <stop offset="100%" stop-color="#1F4D67"/>
+            </linearGradient>
+            <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0F2D43"/>
+              <stop offset="100%" stop-color="#071624"/>
+            </linearGradient>
+            <radialGradient id="radarGlow" cx="54%" cy="54%" r="50%">
+              <stop offset="0%" stop-color="#F2B441" stop-opacity="0.34"/>
+              <stop offset="52%" stop-color="#2FC0CB" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#2FC0CB" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="hullGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#1E2630"/>
+              <stop offset="60%" stop-color="#131921"/>
+              <stop offset="100%" stop-color="#2C3542"/>
+            </linearGradient>
+            <linearGradient id="beamRight" x1="1" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#FFF0B8" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#FFF0B8" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="beamLeft" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#9BEAF2" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#9BEAF2" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Atmospheric Nordic/Baltic Sky -->
+          <rect width="570" height="244" fill="url(#seaSky)"/>
+
+          <!-- Subtle Maritime Chart Grid Lines -->
+          <g stroke="#6FB7C8" stroke-opacity="0.12" stroke-width="1">
+            <line x1="0" y1="48" x2="570" y2="48"/>
+            <line x1="0" y1="96" x2="570" y2="96"/>
+            <line x1="95" y1="0" x2="95" y2="162"/>
+            <line x1="190" y1="0" x2="190" y2="162"/>
+            <line x1="285" y1="0" x2="285" y2="162"/>
+            <line x1="380" y1="0" x2="380" y2="162"/>
+            <line x1="475" y1="0" x2="475" y2="162"/>
+          </g>
+
+          <!-- Distant Storm Cloud & European Coastal Silhouette -->
+          <path d="M0,134 Q82,114 165,128 T345,118 T570,128 L570,156 L0,156 Z" fill="#10263B" opacity="0.72"/>
+          <path d="M0,150 L74,140 L118,145 L186,138 L234,150 Z" fill="#0A1A29" opacity="0.86"/>
+          <path d="M404,150 L452,138 L508,144 L570,136 L570,150 Z" fill="#0A1A29" opacity="0.78"/>
+
+          <!-- Radar Lock Glow & Concentric Maritime Interception Rings -->
+          <rect width="570" height="244" fill="url(#radarGlow)"/>
+          <g fill="none" transform="translate(296,136)">
+            <circle r="52" stroke="#F0B13D" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.9"/>
+            <circle r="98" stroke="#48CBD6" stroke-width="1.4" stroke-dasharray="7 5" opacity="0.68"/>
+            <circle r="146" stroke="#48CBD6" stroke-width="1.1" stroke-dasharray="3 6" opacity="0.46"/>
+            <circle r="196" stroke="#48CBD6" stroke-width="1" opacity="0.24"/>
+            <!-- Radar Sweep Wedge -->
+            <path d="M0,0 L-120,-112 A164,164 0 0,1 22,-162 Z" fill="#48CBD6" opacity="0.12"/>
+            <!-- Target Reticle Ticks -->
+            <line x1="-22" y1="0" x2="-10" y2="0" stroke="#F0B13D" stroke-width="1.8"/>
+            <line x1="10" y1="0" x2="22" y2="0" stroke="#F0B13D" stroke-width="1.8"/>
+            <line x1="0" y1="-22" x2="0" y2="-10" stroke="#F0B13D" stroke-width="1.8"/>
+            <line x1="0" y1="10" x2="0" y2="22" stroke="#F0B13D" stroke-width="1.8"/>
+          </g>
+
+          <!-- Searchlight Beams from Intercepting Patrol Cutters -->
+          <polygon points="488,169 274,116 254,154" fill="url(#beamRight)"/>
+          <polygon points="72,174 228,124 244,158" fill="url(#beamLeft)"/>
+
+          <!-- Dark Ocean Plane -->
+          <rect x="0" y="152" width="570" height="92" fill="url(#oceanGrad)"/>
+          <line x1="0" y1="152" x2="570" y2="152" stroke="#6BC0D4" stroke-width="1.2" opacity="0.48"/>
+
+          <!-- Plume of Dark Exhaust Smoke from Aging Tanker -->
+          <path d="M168,90 C156,74 134,67 104,63 C72,58 44,48 18,36 C38,58 72,74 110,80 C136,84 152,92 162,98 Z" fill="#09121C" opacity="0.66"/>
+          <path d="M170,94 C162,82 146,77 124,74 C104,72 90,66 72,62 C92,76 118,84 146,89 Z" fill="#1A2735" opacity="0.52"/>
+
+          <!-- HERO SUBJECT: Aging "Shadow Fleet" Oil Tanker -->
+          <g transform="translate(116, 78)">
+            <!-- Aft Superstructure & Bridge -->
+            <rect x="28" y="34" width="44" height="32" fill="#25313E" stroke="#0C1219" stroke-width="1.2"/>
+            <rect x="34" y="22" width="32" height="14" fill="#344252"/>
+            <rect x="22" y="25" width="54" height="6" fill="#4B5D70"/>
+            <!-- Bridge Windows -->
+            <rect x="38" y="26" width="5" height="3" fill="#F5C051"/>
+            <rect x="46" y="26" width="5" height="3" fill="#F5C051"/>
+            <rect x="54" y="26" width="5" height="3" fill="#F5C051"/>
+            <!-- Funnel -->
+            <path d="M40,22 L44,8 L57,8 L59,22 Z" fill="#172029"/>
+            <rect x="43" y="12" width="14" height="4" fill="#C43125"/>
+            <!-- Radar Mast -->
+            <line x1="51" y1="8" x2="51" y2="-8" stroke="#A6BBCF" stroke-width="1.6"/>
+            <line x1="43" y1="-2" x2="59" y2="-2" stroke="#A6BBCF" stroke-width="1.3"/>
+            <!-- Deck Oil Tanks, Cranes & Manifold Pipes -->
+            <rect x="76" y="57" width="222" height="8" fill="#202B37"/>
+            <line x1="78" y1="60" x2="298" y2="60" stroke="#8CA0B3" stroke-width="1.6"/>
+            <rect x="115" y="51" width="16" height="8" fill="#3D4B5B"/>
+            <rect x="172" y="48" width="22" height="11" fill="#3D4B5B"/>
+            <rect x="234" y="51" width="16" height="8" fill="#3D4B5B"/>
+            <!-- Midship Cargo Crane -->
+            <line x1="183" y1="48" x2="183" y2="27" stroke="#92A5B8" stroke-width="2.2"/>
+            <line x1="183" y1="29" x2="214" y2="39" stroke="#92A5B8" stroke-width="1.8"/>
+            <!-- Forward Mast -->
+            <line x1="302" y1="58" x2="302" y2="37" stroke="#A6BBCF" stroke-width="1.6"/>
+
+            <!-- Massive Dark Tanker Hull -->
+            <path d="M10,64 L332,64 L350,74 L328,94 L20,94 L6,78 Z" fill="url(#hullGrad)" stroke="#080D13" stroke-width="1.5"/>
+            <!-- Rust-Red Lower Waterline Boot Topping -->
+            <path d="M14,83 L340,83 L328,94 L20,94 Z" fill="#A62E22"/>
+            <!-- Weathered Rust Streaks on Hull -->
+            <g stroke="#C24635" stroke-width="2" opacity="0.55">
+              <line x1="92" y1="66" x2="90" y2="83"/>
+              <line x1="158" y1="66" x2="156" y2="83"/>
+              <line x1="216" y1="66" x2="215" y2="83"/>
+              <line x1="274" y1="66" x2="272" y2="83"/>
+            </g>
+            <!-- Faint Unflagged Hull Band -->
+            <rect x="132" y="71" width="98" height="4.5" fill="#F5EFE4" opacity="0.22"/>
+            <circle cx="322" cy="72" r="2.2" fill="#A6BBCF"/>
+          </g>
+
+          <!-- Patrol Cutter 1 (European Naval Boarding Vessel — Foreground Right) -->
+          <g transform="translate(454, 168)">
+            <path d="M4,18 L76,18 L90,10 L84,27 L10,27 Z" fill="#E1EBF2" stroke="#0D1924" stroke-width="1.3"/>
+            <rect x="26" y="7" width="26" height="11" fill="#F8FAFC"/>
+            <rect x="34" y="2" width="12" height="5" fill="#1C3F5E"/>
+            <line x1="40" y1="2" x2="40" y2="-11" stroke="#E1EBF2" stroke-width="1.4"/>
+            <polygon points="56,18 64,18 59,27 51,27" fill="#C43125"/>
+            <polygon points="65,18 70,18 65,27 60,27" fill="#237A8C"/>
+            <path d="M84,26 Q104,28 118,25" stroke="#8AD6E3" stroke-width="1.8" fill="none" opacity="0.7"/>
+          </g>
+
+          <!-- Patrol Cutter 2 (Background Left Intercept Vector) -->
+          <g transform="translate(32, 170)">
+            <path d="M0,12 L16,18 L64,18 L58,26 L8,26 Z" fill="#CFDCE7" stroke="#0D1924" stroke-width="1.2"/>
+            <rect x="22" y="9" width="20" height="9" fill="#EEF3F7"/>
+            <polygon points="15,18 22,18 26,26 19,26" fill="#C43125"/>
+            <line x1="32" y1="9" x2="32" y2="-2" stroke="#E1EBF2" stroke-width="1.3"/>
+          </g>
+
+          <!-- Intercept Vector Dashed Arcs from Cutters to Tanker -->
+          <path d="M98,187 Q152,183 186,177" stroke="#F0B13D" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+          <path d="M454,186 Q424,182 400,177" stroke="#F0B13D" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+
+          <!-- Stylized Layered Sea Waves & Tanker Wake -->
+          <g fill="none" stroke-linecap="round">
+            <path d="M0,178 Q48,172 96,178 T192,178 T288,178 T384,178 T480,178 T570,178" stroke="#3E8BA0" stroke-width="2" opacity="0.5"/>
+            <path d="M122,177 Q280,182 456,176" stroke="#DFF3F7" stroke-width="2.2" opacity="0.75"/>
+            <path d="M15,202 Q75,195 135,202 T255,202 T375,202 T495,202 T570,201" stroke="#2D6E82" stroke-width="2.2" opacity="0.65"/>
+            <path d="M0,224 Q62,217 124,224 T248,224 T372,224 T496,224 T570,222" stroke="#4FA6B8" stroke-width="1.6" opacity="0.4"/>
+          </g>
+
+          <!-- Top-Left Editorial Stamp Badge: 40 NATIONS · PARIS -->
+          <g transform="translate(14, 14)">
+            <rect width="194" height="32" fill="#C43125" rx="2"/>
+            <text x="97" y="21" text-anchor="middle" fill="#FBF8F1" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="700" letter-spacing="0.06em">PARIS · 40 NATIONS</text>
+          </g>
+
+          <!-- Top-Right Diplomatic Alert Tag: MOSCOW SUMMONS ENVOYS -->
+          <g transform="translate(352, 14)">
+            <rect width="204" height="32" fill="#0B1622" fill-opacity="0.9" stroke="#F0B13D" stroke-width="1.3" rx="2"/>
+            <text x="102" y="20.5" text-anchor="middle" fill="#F5C968" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.05em">UK &amp; FR ENVOYS SUMMONED</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-copy">
+        <div class="eyebrow crimson"><span class="dot"></span>EUROPE · GEOPOLITICS &amp; SANCTIONS</div>
+        <h2 class="hero-headline">40 Nations Target Russia’s Shadow Fleet</h2>
+        <p class="hero-deck">France and Britain host a Paris summit to widen at-sea boardings of covert oil tankers, as Moscow summons both envoys over a disputed call.</p>
+      </div>
+    </article>
+
+    <div class="v-rule"></div>
+
+    <!-- STORY 2 (CO-LEAD): ASIA-PACIFIC — MARKETS & AI TECH SELL-OFF -->
+    <article class="hero-card">
+      <div class="art-frame hero-art">
+        <svg viewBox="0 0 385 244" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="mktBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0D1420"/>
+              <stop offset="100%" stop-color="#172335"/>
+            </linearGradient>
+            <linearGradient id="crashFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E84638" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#E84638" stop-opacity="0.03"/>
+            </linearGradient>
+          </defs>
+
+          <rect width="385" height="244" fill="url(#mktBg)"/>
+
+          <!-- Subtle Chip / Circuit Grid Texture -->
+          <g stroke="#4C6480" stroke-opacity="0.16" stroke-width="1">
+            <line x1="0" y1="84" x2="385" y2="84"/>
+            <line x1="0" y1="126" x2="385" y2="126"/>
+            <line x1="0" y1="168" x2="385" y2="168"/>
+            <line x1="0" y1="210" x2="385" y2="210"/>
+            <line x1="76" y1="74" x2="76" y2="244"/>
+            <line x1="152" y1="74" x2="152" y2="244"/>
+            <line x1="228" y1="74" x2="228" y2="244"/>
+            <line x1="304" y1="74" x2="304" y2="244"/>
+          </g>
+
+          <!-- Clean Top Header Strip (Zero Overlap with Chart Lines!) -->
+          <rect x="0" y="0" width="385" height="78" fill="#0A101A" fill-opacity="0.72"/>
+          <line x1="0" y1="78" x2="385" y2="78" stroke="#2D4259" stroke-width="1.2"/>
+
+          <!-- Prominent Data Readouts (Ultra-legible at 300px!) -->
+          <g transform="translate(16, 12)">
+            <text x="0" y="13" fill="#9EB7CE" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" letter-spacing="0.1em">SEOUL · KOSPI</text>
+            <text x="0" y="57" fill="#FF5A4A" font-family="IBM Plex Mono, monospace" font-size="47" font-weight="700" letter-spacing="-0.03em">−5.0%</text>
+          </g>
+
+          <!-- Nikkei Secondary Pill -->
+          <g transform="translate(226, 22)">
+            <rect width="144" height="34" fill="#152B40" stroke="#62B6CB" stroke-width="1.5" rx="3"/>
+            <text x="72" y="22" text-anchor="middle" fill="#B2E5F2" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700">NIKKEI −2.7%</text>
+          </g>
+
+          <!-- Background Semiconductor Wafer Motif -->
+          <g transform="translate(324, 118)" opacity="0.13" stroke="#8FB8D6" fill="none">
+            <rect x="-22" y="-22" width="44" height="44" rx="4" stroke-width="2"/>
+            <rect x="-12" y="-12" width="24" height="24" stroke-width="1.5"/>
+            <line x1="-31" y1="-10" x2="-22" y2="-10" stroke-width="2"/>
+            <line x1="-31" y1="0" x2="-22" y2="0" stroke-width="2"/>
+            <line x1="-31" y1="10" x2="-22" y2="10" stroke-width="2"/>
+            <line x1="22" y1="-10" x2="31" y2="-10" stroke-width="2"/>
+            <line x1="22" y1="0" x2="31" y2="0" stroke-width="2"/>
+            <line x1="22" y1="10" x2="31" y2="10" stroke-width="2"/>
+          </g>
+
+          <!-- Secondary Index Curve (NIKKEI -2.7%) -->
+          <path d="M18,98 L78,103 L134,110 L188,120 L246,133 L304,142 L364,151"
+                fill="none" stroke="#62B6CB" stroke-width="2.6" stroke-dasharray="5 3" opacity="0.9"/>
+
+          <!-- Circuit Breaker / Trading Curb Threshold Line (Zero Clipping!) -->
+          <line x1="0" y1="176" x2="385" y2="176" stroke="#F0B13D" stroke-width="1.8" stroke-dasharray="6 4"/>
+          <rect x="14" y="157" width="166" height="20" fill="#F0B13D" rx="2"/>
+          <text x="97" y="170.5" text-anchor="middle" fill="#101720" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" letter-spacing="0.06em">TRADING CURB TRIPPED</text>
+
+          <!-- KOSPI Steep Plunge Area & Main Stroke (-5.0%) — Cleanly Below Header! -->
+          <path d="M18,94 L72,98 L126,110 L170,132 L214,162 L256,192 L306,204 L364,212 L364,244 L18,244 Z"
+                fill="url(#crashFill)"/>
+          <path d="M18,94 L72,98 L126,110 L170,132 L214,162 L256,192 L306,204 L364,212"
+                fill="none" stroke="#F54E3E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Downward Impact Ring at Endpoint -->
+          <circle cx="364" cy="212" r="10.5" fill="#F54E3E" opacity="0.3"/>
+          <circle cx="364" cy="212" r="5.2" fill="#FFF7F5" stroke="#F54E3E" stroke-width="2.6"/>
+
+          <!-- Bottom-Left Context Tag -->
+          <text x="16" y="232" fill="#C7D7E6" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.06em">AI &amp; CHIP VALUATION SELL-OFF</text>
+        </svg>
+      </div>
+
+      <div class="hero-copy">
+        <div class="eyebrow navy"><span class="dot"></span>ASIA-PACIFIC · MARKETS &amp; AI</div>
+        <h2 class="colead-headline">AI Jitters Sink Asian Tech</h2>
+        <p class="hero-deck">Seoul’s KOSPI drops 5.0% with trading curbs; Tokyo’s Nikkei falls 2.7% ahead of U.S. jobs data.</p>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ==================== DOUBLE EDITORIAL DIVIDER ==================== -->
+  <div class="double-divider">
+    <div class="thick"></div>
+    <div class="thin"></div>
+  </div>
+
+  <!-- ==================== ROW 2: MIDDLE EAST & CLIMATE ==================== -->
+  <section class="grid-row">
+
+    <!-- STORY 3: MIDDLE EAST — RIYADH MISSILE INTERCEPT -->
+    <article class="story-card">
+      <div class="art-frame square-art">
+        <svg viewBox="0 0 196 218" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="riyadhSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0B1324"/>
+              <stop offset="68%" stop-color="#192B45"/>
+              <stop offset="100%" stop-color="#333B52"/>
+            </linearGradient>
+            <radialGradient id="burstGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+              <stop offset="32%" stop-color="#FFCA58" stop-opacity="0.92"/>
+              <stop offset="68%" stop-color="#E84A36" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#E84A36" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="shieldArc" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#48C9D4" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#48C9D4" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <rect width="196" height="218" fill="url(#riyadhSky)"/>
+
+          <!-- Subtle Desert Stars -->
+          <g fill="#E5EFF8" opacity="0.65">
+            <circle cx="26" cy="24" r="1.2"/>
+            <circle cx="62" cy="18" r="1"/>
+            <circle cx="158" cy="28" r="1.2"/>
+            <circle cx="176" cy="54" r="1"/>
+            <circle cx="34" cy="64" r="0.9"/>
+          </g>
+
+          <!-- Protective Air-Defense Radar Dome over Riyadh -->
+          <path d="M12,188 A92,92 0 0,1 184,188 Z" fill="url(#shieldArc)"/>
+          <path d="M12,188 A92,92 0 0,1 184,188" fill="none" stroke="#53D2DC" stroke-width="2" stroke-dasharray="6 4" opacity="0.88"/>
+          <path d="M32,188 A72,72 0 0,1 164,188" fill="none" stroke="#53D2DC" stroke-width="1" opacity="0.38"/>
+
+          <!-- Incoming Crimson Houthi Missile Trajectory (from Bottom-Left / South) -->
+          <path d="M-4,44 Q52,48 94,74" fill="none" stroke="#F04B3A" stroke-width="3.4" stroke-dasharray="7 4" stroke-linecap="round"/>
+
+          <!-- Upward Patriot / Air-Defense Interceptor Streak -->
+          <path d="M150,184 Q128,128 96,76" fill="none" stroke="#7AEBF2" stroke-width="3" stroke-linecap="round"/>
+          <path d="M150,184 Q128,128 96,76" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.9"/>
+
+          <!-- Mid-Air Interception Starburst -->
+          <circle cx="96" cy="74" r="34" fill="url(#burstGlow)"/>
+          <g stroke="#FFF4C2" stroke-width="2" stroke-linecap="round">
+            <line x1="96" y1="53" x2="96" y2="95"/>
+            <line x1="75" y1="74" x2="117" y2="74"/>
+            <line x1="82" y1="60" x2="110" y2="88"/>
+            <line x1="110" y1="60" x2="82" y2="88"/>
+          </g>
+          <circle cx="96" cy="74" r="6" fill="#FFFFFF"/>
+
+          <!-- Falling Debris Sparks -->
+          <g fill="#F8B44C">
+            <circle cx="78" cy="100" r="2.1"/>
+            <circle cx="88" cy="112" r="1.7"/>
+            <circle cx="114" cy="104" r="1.9"/>
+            <circle cx="68" cy="118" r="1.4"/>
+          </g>
+
+          <!-- Iconic Riyadh Skyline Silhouette -->
+          <!-- Distant Low-Rise Towers -->
+          <path d="M0,218 L0,174 L22,174 L22,162 L40,162 L40,178 L58,178 L58,154 L76,154 L76,218 Z" fill="#0B1320"/>
+          <path d="M122,218 L122,166 L142,166 L142,148 L158,148 L158,170 L176,170 L176,158 L196,158 L196,218 Z" fill="#0B1320"/>
+
+          <!-- Al Faisaliyah Pyramid Tower (Left) -->
+          <polygon points="44,218 55,134 66,218" fill="#132238" stroke="#4D6F91" stroke-width="0.8"/>
+          <circle cx="55" cy="147" r="3.4" fill="#E8A938"/>
+
+          <!-- Iconic Kingdom Centre Tower (Center) with Signature Inverted Arch -->
+          <path d="M84,218 L87,114 L94,114 L94,132 Q101,144 108,132 L108,114 L115,114 L118,218 Z" fill="#172A44" stroke="#6E99BD" stroke-width="1"/>
+          <!-- Skybridge -->
+          <rect x="89" y="116" width="24" height="3.2" fill="#8ADAF0"/>
+          <!-- Subtle Lit Office Windows -->
+          <g fill="#EBC066" opacity="0.72">
+            <rect x="92" y="152" width="4" height="2"/>
+            <rect x="102" y="152" width="4" height="2"/>
+            <rect x="92" y="162" width="4" height="2"/>
+            <rect x="102" y="162" width="4" height="2"/>
+            <rect x="92" y="172" width="4" height="2"/>
+            <rect x="102" y="172" width="4" height="2"/>
+            <rect x="92" y="182" width="4" height="2"/>
+            <rect x="102" y="182" width="4" height="2"/>
+          </g>
+
+          <!-- Top Stamp -->
+          <rect x="10" y="10" width="90" height="22" fill="#C43125" rx="2"/>
+          <text x="55" y="25" text-anchor="middle" fill="#FBF8F1" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.08em">RIYADH</text>
+        </svg>
+      </div>
+
+      <div class="story-copy">
+        <div>
+          <div class="eyebrow crimson"><span class="dot"></span>MIDDLE EAST · SECURITY</div>
+          <h3 class="story-headline">Riyadh Intercepts<br>Houthi Missile</h3>
+          <div class="accent-bar" style="background: var(--crimson);"></div>
+          <p class="story-deck">Air defenses down a missile over the Saudi capital, injuring 4; 4 Syrian officers die at a Saudi naval base.</p>
+        </div>
+        <div class="stat-chip crimson">4 INJURED · SAUDI CAPITAL</div>
+      </div>
+    </article>
+
+    <div class="v-rule"></div>
+
+    <!-- STORY 4: GLOBAL CLIMATE — RECORD 2026-27 EL NINO -->
+    <article class="story-card">
+      <div class="art-frame square-art">
+        <svg viewBox="0 0 196 218" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pacificOcean" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0B2A42"/>
+              <stop offset="50%" stop-color="#144468"/>
+              <stop offset="100%" stop-color="#0A263D"/>
+            </linearGradient>
+            <radialGradient id="elninoCore" cx="76%" cy="54%" r="64%">
+              <stop offset="0%" stop-color="#FFF2A8" stop-opacity="0.98"/>
+              <stop offset="22%" stop-color="#FF9B26" stop-opacity="0.96"/>
+              <stop offset="52%" stop-color="#DD3824" stop-opacity="0.92"/>
+              <stop offset="82%" stop-color="#9B1F23" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#144468" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <rect width="196" height="218" fill="url(#pacificOcean)"/>
+
+          <!-- Latitude & Longitude Cartographic Graticule -->
+          <g stroke="#7EC4DB" stroke-opacity="0.2" stroke-width="1" fill="none">
+            <line x1="0" y1="48" x2="196" y2="48"/>
+            <line x1="0" y1="84" x2="196" y2="84"/>
+            <line x1="0" y1="152" x2="196" y2="152"/>
+            <line x1="0" y1="184" x2="196" y2="184"/>
+            <path d="M52,0 Q42,109 52,218"/>
+            <path d="M98,0 L98,218"/>
+            <path d="M144,0 Q154,109 144,218"/>
+          </g>
+
+          <!-- Dramatic Equatorial Pacific El Niño Warm-Water Tongue -->
+          <ellipse cx="122" cy="118" rx="88" ry="38" fill="url(#elninoCore)"/>
+          <!-- Concentric Thermal Anomaly Isotherms -->
+          <path d="M174,98 C134,94 86,100 50,114 C38,120 44,128 66,131 C102,136 146,138 176,129" fill="none" stroke="#F6C85F" stroke-width="1.6" opacity="0.85"/>
+          <path d="M172,106 C140,104 104,109 80,118 C96,126 138,128 174,121" fill="none" stroke="#FFF4BF" stroke-width="1.5" opacity="0.92"/>
+
+          <!-- Dashed Equator Line (0°) -->
+          <line x1="0" y1="118" x2="196" y2="118" stroke="#FBF8F1" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.9"/>
+          <text x="6" y="113" fill="#E8F5FA" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700">0° EQUATOR</text>
+
+          <!-- Recognizable Pacific Rim Continents -->
+          <!-- Western Rim: East Asia, Philippines & Australia -->
+          <path d="M0,22 L16,30 L26,48 L19,64 L12,78 L0,86 Z" fill="#DFD2BA" stroke="#0C2236" stroke-width="1.2"/>
+          <path d="M24,84 L32,88 L28,96 L21,92 Z" fill="#DFD2BA" stroke="#0C2236" stroke-width="1"/>
+          <path d="M0,144 L22,146 L40,158 L42,178 L24,186 L6,184 L0,174 Z" fill="#DFD2BA" stroke="#0C2236" stroke-width="1.2"/>
+          <!-- Eastern Rim: North, Central & South America (Peru/Andes bulge) -->
+          <path d="M196,14 L158,24 L148,44 L156,64 L168,78 L182,92 L172,106 L160,122 L168,144 L176,174 L184,194 L196,204 Z" fill="#DFD2BA" stroke="#0C2236" stroke-width="1.2"/>
+
+          <!-- Westward Warm Current Arrows -->
+          <g stroke="#FFF8DC" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="152" y1="118" x2="118" y2="118"/>
+            <polyline points="125,113 118,118 125,123"/>
+          </g>
+
+          <!-- Big Crisp Temperature Anomaly Callout (Ultra-legible at 300px!) -->
+          <g transform="translate(10, 10)">
+            <rect width="118" height="50" fill="#0D1826" fill-opacity="0.94" stroke="#F5A631" stroke-width="1.5" rx="3"/>
+            <text x="59" y="16" text-anchor="middle" fill="#F6C96E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" letter-spacing="0.07em">PACIFIC PEAK</text>
+            <text x="59" y="42" text-anchor="middle" fill="#FF6E4A" font-family="IBM Plex Mono, monospace" font-size="27" font-weight="700">+3.6°C</text>
+          </g>
+
+          <!-- Bottom Legend Bar -->
+          <g transform="translate(10, 187)">
+            <rect width="176" height="21" fill="#091622" fill-opacity="0.92" rx="2"/>
+            <text x="88" y="14.5" text-anchor="middle" fill="#FBF8F1" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="0.06em">STRONGEST SINCE 1950</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="story-copy">
+        <div>
+          <div class="eyebrow gold"><span class="dot"></span>GLOBAL · CLIMATE</div>
+          <h3 class="story-headline">Record El Niño<br>Nears Peak</h3>
+          <div class="accent-bar" style="background: var(--gold);"></div>
+          <p class="story-deck">WMO tracks the 2026–27 super El Niño, strongest since 1950, with Pacific warming driving global flood and drought risks.</p>
+        </div>
+        <div class="stat-chip gold">WMO DEC 4 · +3.6°C PEAK</div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ==================== ROW DIVIDER ==================== -->
+  <div class="single-divider"></div>
+
+  <!-- ==================== ROW 3: JUSTICE & UN DIPLOMACY ==================== -->
+  <section class="grid-row">
+
+    <!-- STORY 5: SOUTHEAST ASIA & THE HAGUE — DUTERTE TRIALS -->
+    <article class="story-card">
+      <div class="art-frame square-art">
+        <svg viewBox="0 0 196 218" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="courtBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E1824"/>
+              <stop offset="100%" stop-color="#35222E"/>
+            </linearGradient>
+            <linearGradient id="goldMetal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F7D57E"/>
+              <stop offset="55%" stop-color="#D4952B"/>
+              <stop offset="100%" stop-color="#9A6414"/>
+            </linearGradient>
+            <linearGradient id="woodGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#9E5634"/>
+              <stop offset="100%" stop-color="#5B2B17"/>
+            </linearGradient>
+          </defs>
+
+          <rect width="196" height="218" fill="url(#courtBg)"/>
+
+          <!-- Subtle Dual-Courtroom Architectural Split -->
+          <rect x="98" y="0" width="98" height="218" fill="#172436" opacity="0.52"/>
+          <line x1="98" y1="36" x2="98" y2="180" stroke="#E5C07B" stroke-width="1" stroke-dasharray="3 4" opacity="0.4"/>
+
+          <!-- Classical Courtroom Columns (Left & Right) -->
+          <g fill="#EAE1D0" opacity="0.14">
+            <rect x="14" y="42" width="16" height="140"/>
+            <rect x="10" y="38" width="24" height="6"/>
+            <rect x="166" y="42" width="16" height="140"/>
+            <rect x="162" y="38" width="24" height="6"/>
+          </g>
+
+          <!-- Radiant Emblem Halo -->
+          <circle cx="98" cy="106" r="58" fill="#E3A842" opacity="0.09"/>
+          <circle cx="98" cy="106" r="46" fill="none" stroke="#E3A842" stroke-width="1" opacity="0.28"/>
+
+          <!-- Golden Scales of Justice -->
+          <g transform="translate(98, 52)">
+            <!-- Center Pillar -->
+            <rect x="-3" y="4" width="6" height="74" fill="url(#goldMetal)"/>
+            <circle cx="0" cy="4" r="5.5" fill="#F8DB8E"/>
+            <path d="M-24,78 L24,78 L18,70 L-18,70 Z" fill="url(#goldMetal)"/>
+            <!-- Balance Beam -->
+            <rect x="-50" y="12" width="100" height="4.5" rx="2" fill="url(#goldMetal)"/>
+            <!-- Left Pan -->
+            <line x1="-44" y1="16" x2="-56" y2="48" stroke="#F0C76B" stroke-width="1.5"/>
+            <line x1="-44" y1="16" x2="-32" y2="48" stroke="#F0C76B" stroke-width="1.5"/>
+            <path d="M-60,48 Q-44,62 -28,48 Z" fill="url(#goldMetal)"/>
+            <!-- Right Pan -->
+            <line x1="44" y1="16" x2="32" y2="48" stroke="#F0C76B" stroke-width="1.5"/>
+            <line x1="44" y1="16" x2="56" y2="48" stroke="#F0C76B" stroke-width="1.5"/>
+            <path d="M28,48 Q44,62 60,48 Z" fill="url(#goldMetal)"/>
+          </g>
+
+          <!-- Foreground Witness Stand & Gavel -->
+          <!-- Wooden Podium / Bench Top -->
+          <rect x="18" y="160" width="160" height="24" rx="2" fill="url(#woodGrad)" stroke="#23120B" stroke-width="1.3"/>
+          <rect x="26" y="154" width="144" height="7" rx="1.5" fill="#B86B43"/>
+
+          <!-- Witness Microphone (Left-Center on Stand) -->
+          <g transform="translate(64, 154)">
+            <path d="M0,0 C0,-18 12,-24 22,-22" fill="none" stroke="#D2DCE6" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse cx="25" cy="-22" rx="6" ry="4" fill="#18202B" stroke="#E5ECF2" stroke-width="1.2"/>
+            <rect x="-6" y="-2" width="12" height="4" fill="#2A3442"/>
+          </g>
+
+          <!-- Judicial Gavel & Sound Block (Right-Center, Clean Geometry!) -->
+          <g transform="translate(126, 150)">
+            <!-- Sound Block -->
+            <rect x="-15" y="1" width="30" height="6" rx="2" fill="#D4952B" stroke="#2B1508" stroke-width="0.9"/>
+            <!-- Angled Gavel Resting Cleanly Above Block -->
+            <g transform="translate(2, -16) rotate(-34)">
+              <rect x="-2.4" y="-1" width="4.8" height="27" rx="2" fill="#9E5632" stroke="#2B1508" stroke-width="0.9"/>
+              <rect x="-12.5" y="-10.5" width="25" height="10.5" rx="2" fill="#C47447" stroke="#2B1508" stroke-width="1"/>
+              <rect x="-14.5" y="-11.5" width="4" height="12.5" rx="1" fill="#F4CC6C"/>
+              <rect x="10.5" y="-11.5" width="4" height="12.5" rx="1" fill="#F4CC6C"/>
+            </g>
+          </g>
+
+          <!-- Dual Jurisdiction Headers -->
+          <rect x="10" y="10" width="84" height="22" fill="#C43125" rx="2"/>
+          <text x="52" y="25" text-anchor="middle" fill="#FBF8F1" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" letter-spacing="0.07em">MANILA</text>
+
+          <rect x="102" y="10" width="84" height="22" fill="#175C6B" rx="2"/>
+          <text x="144" y="25" text-anchor="middle" fill="#FBF8F1" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" letter-spacing="0.06em">THE HAGUE</text>
+
+          <!-- Bottom Bar -->
+          <rect x="10" y="190" width="176" height="19" fill="#120E17" fill-opacity="0.9" rx="2"/>
+          <text x="98" y="203" text-anchor="middle" fill="#F3CF7A" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="700" letter-spacing="0.06em">SENATE &amp; ICC HEARINGS</text>
+        </svg>
+      </div>
+
+      <div class="story-copy">
+        <div>
+          <div class="eyebrow navy"><span class="dot"></span>ASIA &amp; HAGUE · JUSTICE</div>
+          <h3 class="story-headline">Sara Duterte Takes<br>Impeachment Stand</h3>
+          <div class="accent-bar" style="background: var(--navy);"></div>
+          <p class="story-deck">Philippine VP denies wealth charges in Manila as ex-president Rodrigo Duterte faces Day 5 at the ICC.</p>
+        </div>
+        <div class="stat-chip navy">MANILA · THE HAGUE</div>
+      </div>
+    </article>
+
+    <div class="v-rule"></div>
+
+    <!-- STORY 6: UNITED NATIONS — 148-NATION NUCLEAR DISARMAMENT VOTE -->
+    <article class="story-card">
+      <div class="art-frame square-art">
+        <svg viewBox="0 0 196 218" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="unBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0B2E3D"/>
+              <stop offset="100%" stop-color="#154F61"/>
+            </linearGradient>
+            <radialGradient id="unHalo" cx="50%" cy="62%" r="52%">
+              <stop offset="0%" stop-color="#4FD0DE" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#0B2E3D" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <rect width="196" height="218" fill="url(#unBg)"/>
+          <rect width="196" height="218" fill="url(#unHalo)"/>
+
+          <!-- Semicircular UN General Assembly Voting Hemicycle (148 Yes / 23 Abst / 6 No) -->
+          <g transform="translate(98, 174)">
+            <!-- Outer Arc: YES Votes (148) -->
+            <path d="M-78,0 A78,78 0 0,1 66,-42" fill="none" stroke="#53DCE6" stroke-width="11" stroke-linecap="butt"/>
+            <!-- Abstentions Arc (23) -->
+            <path d="M67,-39 A78,78 0 0,1 76,-12" fill="none" stroke="#EAB84A" stroke-width="11"/>
+            <!-- No Votes Arc (6) -->
+            <path d="M77,-9 A78,78 0 0,1 78,0" fill="none" stroke="#E34B3C" stroke-width="11"/>
+
+            <!-- Second Concentric Seat Tier -->
+            <path d="M-62,0 A62,62 0 0,1 52,-34" fill="none" stroke="#8CF0F7" stroke-width="6.5" stroke-dasharray="4 3.5"/>
+            <path d="M54,-31 A62,62 0 0,1 61,-10" fill="none" stroke="#F4CF74" stroke-width="6.5" stroke-dasharray="4 3.5"/>
+            <path d="M61.5,-7 A62,62 0 0,1 62,0" fill="none" stroke="#F0685A" stroke-width="6.5"/>
+
+            <!-- Third Inner Seat Tier -->
+            <path d="M-47,0 A47,47 0 0,1 40,-25" fill="none" stroke="#48B8C7" stroke-width="4" stroke-dasharray="3 3"/>
+            <line x1="-84" y1="2" x2="84" y2="2" stroke="#78D4DE" stroke-width="1.2" opacity="0.45"/>
+
+            <!-- Central Disarmament Emblem (Peace Ring + Crossed-Out Warhead) -->
+            <circle cx="0" cy="-22" r="21" fill="#0B2A38" stroke="#F2C864" stroke-width="2"/>
+            <!-- Stylized Missile Silhouette inside Emblem -->
+            <g transform="translate(0, -22) rotate(45)">
+              <path d="M0,-12 L4,-5 L4,7 L7,10 L-7,10 L-4,7 L-4,-5 Z" fill="#D4ECF2"/>
+            </g>
+            <!-- Bold Crimson Disarmament Slash -->
+            <line x1="-14" y1="-36" x2="14" y2="-8" stroke="#E34A3B" stroke-width="3.6" stroke-linecap="round"/>
+
+            <!-- Stylized Golden Olive Branches Flanking Emblem -->
+            <path d="M-28,-8 Q-36,-22 -24,-38" fill="none" stroke="#F2C864" stroke-width="2" stroke-linecap="round"/>
+            <path d="M28,-8 Q36,-22 24,-38" fill="none" stroke="#F2C864" stroke-width="2" stroke-linecap="round"/>
+          </g>
+
+          <!-- Monumental Vote Tally Header (Cleanly Spaced, Zero Overlap!) -->
+          <g transform="translate(10, 10)">
+            <rect width="176" height="62" fill="#08202C" fill-opacity="0.94" stroke="#53DCE6" stroke-width="1.4" rx="3"/>
+            <text x="88" y="16.5" text-anchor="middle" fill="#8EEAF2" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="700" letter-spacing="0.09em">UN GENERAL ASSEMBLY</text>
+            <line x1="10" y1="22" x2="166" y2="22" stroke="#245869" stroke-width="1"/>
+            <text x="45" y="52" text-anchor="middle" fill="#FBF8F1" font-family="IBM Plex Mono, monospace" font-size="32" font-weight="700" letter-spacing="-0.03em">148</text>
+            <line x1="84" y1="27" x2="84" y2="56" stroke="#367A8C" stroke-width="1.2"/>
+            <text x="130" y="39" text-anchor="middle" fill="#78E6EF" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700">IN FAVOR</text>
+            <text x="130" y="53" text-anchor="middle" fill="#F2C864" font-family="IBM Plex Mono, monospace" font-size="8.7" font-weight="700">6 NO · 23 ABST</text>
+          </g>
+
+          <!-- Bottom Bar -->
+          <rect x="10" y="188" width="176" height="20" fill="#071C26" fill-opacity="0.92" rx="2"/>
+          <text x="98" y="202" text-anchor="middle" fill="#DDF6FA" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="0.06em">NUCLEAR-FREE RESOLUTION</text>
+        </svg>
+      </div>
+
+      <div class="story-copy">
+        <div>
+          <div class="eyebrow teal"><span class="dot"></span>UNITED NATIONS · DIPLOMACY</div>
+          <h3 class="story-headline">148 Nations Back<br>Nuclear-Free Vote</h3>
+          <div class="accent-bar" style="background: var(--teal);"></div>
+          <p class="story-deck">UN General Assembly adopts Japan-led resolution setting common steps toward a nuclear-free world.</p>
+        </div>
+        <div class="stat-chip teal">148 YES · 6 NO · 23 ABST.</div>
+      </div>
+    </article>
+
+  </section>
+
+</div>
+</body>
+</html>
