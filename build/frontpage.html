@@ -10,6 +10,7 @@
 <style>
   :root {
     --paper: #F5EFE3;
+    --paper-band: #EAE1CE;
     --ink: #121720;
     --ink-soft: #262E3B;
     --ink-muted: #585145;
@@ -44,9 +45,9 @@
     position: relative;
     width: 1024px;
     height: 1024px;
-    padding: 15px 18px 13px 18px;
+    padding: 14px 18px 12px 18px;
     background:
-      radial-gradient(circle at 18% 10%, rgba(255,253,247,0.72) 0%, rgba(245,239,227,0) 50%),
+      radial-gradient(circle at 20% 10%, rgba(255,253,247,0.72) 0%, rgba(245,239,227,0) 50%),
       linear-gradient(180deg, #F7F2E7 0%, #F2EADE 100%);
     display: flex;
     flex-direction: column;
@@ -75,14 +76,14 @@
   .mast-thin-bar {
     height: 1px;
     background: var(--ink);
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
 
   .mast-row {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    padding: 0 2px 5px 2px;
+    padding: 0 2px 4px 2px;
   }
 
   .mast-meta {
@@ -102,7 +103,7 @@
 
   .mast-title {
     font-family: 'Playfair Display', 'DejaVu Serif', Georgia, serif;
-    font-size: 39px;
+    font-size: 37px;
     font-weight: 900;
     line-height: 1;
     letter-spacing: -0.015em;
@@ -115,7 +116,7 @@
     align-items: center;
     justify-content: center;
     gap: 15px;
-    height: 33px;
+    height: 31px;
     background: var(--ink);
     color: #FBF8F1;
     border-top: 2px solid var(--crimson);
@@ -131,21 +132,39 @@
 
   .date-text {
     font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 20.5px;
+    font-size: 20px;
     font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     line-height: 1;
   }
 
-  /* ================= UPPER ASYMMETRIC HERO BAND ================= */
-  .hero-band {
-    margin-top: 9px;
+  .continent-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 20px;
+    background: var(--paper-band);
+    border-bottom: 1.5px solid var(--ink);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+
+  /* ================= 3x3 ILLUSTRATED EDITORIAL GRID ================= */
+  .grid-row {
     display: grid;
-    grid-template-columns: 562px 1px 1fr;
-    column-gap: 12px;
-    height: 308px;
-    flex: 0 0 308px;
+    grid-template-columns: 1fr 1px 1fr 1px 1fr;
+    column-gap: 11px;
+    height: 270px;
+    flex: 0 0 270px;
+  }
+
+  .grid-row.first {
+    margin-top: 9px;
   }
 
   .v-rule {
@@ -154,34 +173,43 @@
     background: var(--rule);
   }
 
-  .hero-card {
+  .row-divider {
+    height: 1px;
+    background: var(--rule);
+    margin: 9px 0 9px 0;
+    flex: 0 0 auto;
+  }
+
+  .card {
     display: flex;
     flex-direction: column;
     height: 100%;
     min-width: 0;
   }
 
-  .hero-art {
+  .art-box {
     width: 100%;
-    height: 196px;
-    flex: 0 0 196px;
+    height: 142px;
+    flex: 0 0 142px;
     border: 1.5px solid var(--ink);
-    background: #0E2235;
+    background: #0F2235;
     overflow: hidden;
+    position: relative;
   }
 
-  .hero-copy {
-    padding-top: 8px;
+  .copy {
+    padding-top: 6px;
     display: flex;
     flex-direction: column;
     flex: 1;
+    min-width: 0;
   }
 
   .eyebrow {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 10.4px;
+    font-size: 10.2px;
     font-weight: 700;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     line-height: 1;
     margin-bottom: 4px;
@@ -212,119 +240,35 @@
   .eyebrow.teal    { color: var(--teal); }
   .eyebrow.teal    .dot { background: var(--teal); }
 
-  .hero-headline {
-    font-family: 'Playfair Display', 'DejaVu Serif', Georgia, serif;
-    font-size: 26px;
-    font-weight: 900;
-    line-height: 1.09;
-    letter-spacing: -0.015em;
-    color: var(--ink);
-    margin-bottom: 5px;
-  }
-
-  .colead-headline {
-    font-family: 'Playfair Display', 'DejaVu Serif', Georgia, serif;
-    font-size: 23.5px;
-    font-weight: 900;
-    line-height: 1.09;
-    letter-spacing: -0.015em;
-    color: var(--ink);
-    margin-bottom: 5px;
-  }
-
-  .hero-deck {
-    font-size: 14.3px;
-    font-weight: 500;
-    line-height: 1.32;
-    color: var(--ink-soft);
-  }
-
-  /* ================= DIVIDERS ================= */
-  .double-divider {
-    margin: 9px 0 9px 0;
-    flex: 0 0 auto;
-  }
-
-  .double-divider .thick {
-    height: 2.5px;
-    background: var(--ink);
-    margin-bottom: 2px;
-  }
-
-  .double-divider .thin {
-    height: 1px;
-    background: var(--rule);
-  }
-
-  .row-divider {
-    height: 1px;
-    background: var(--rule);
-    margin: 9px 0 9px 0;
-    flex: 0 0 auto;
-  }
-
-  /* ================= LOWER 2x3 GLOBAL ILLUSTRATED GRID ================= */
-  .grid-row {
-    display: grid;
-    grid-template-columns: 1fr 1px 1fr 1px 1fr;
-    column-gap: 11px;
-    height: 254px;
-    flex: 0 0 254px;
-  }
-
-  .card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    min-width: 0;
-  }
-
-  .art-box {
-    width: 100%;
-    height: 134px;
-    flex: 0 0 134px;
-    border: 1.5px solid var(--ink);
-    background: #0F2235;
-    overflow: hidden;
-  }
-
-  .copy {
-    padding-top: 7px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    min-width: 0;
-  }
-
   .headline {
     font-family: 'Playfair Display', 'DejaVu Serif', Georgia, serif;
-    font-size: 19.8px;
+    font-size: 19.6px;
     font-weight: 900;
     line-height: 1.11;
     letter-spacing: -0.014em;
     color: var(--ink);
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
 
   .deck {
-    font-size: 13.1px;
+    font-size: 13px;
     font-weight: 500;
-    line-height: 1.3;
+    line-height: 1.29;
     color: var(--ink-soft);
   }
 
-  /* ================= FOOTER ================= */
+  /* ================= FOOTER COLOPHON ================= */
   .footer {
     margin-top: auto;
-    padding-top: 6px;
+    padding-top: 5px;
     border-top: 2px solid var(--ink);
     display: flex;
     align-items: center;
     justify-content: space-between;
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 9.8px;
+    font-size: 9.6px;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.055em;
     color: var(--ink-muted);
     text-transform: uppercase;
   }
@@ -357,283 +301,352 @@
       <div class="date-text">FRIDAY, 4 DECEMBER 2026</div>
       <span class="diamond"></span>
     </div>
+    <div class="continent-bar">EUROPE · MIDDLE EAST · ASIA · AMERICAS · AFRICA · OCEANIA · UNITED NATIONS · CLIMATE</div>
   </header>
 
-  <!-- ==================== UPPER HERO BAND (EUROPE & ASIA MARKETS) ==================== -->
-  <section class="hero-band">
+  <!-- ==================== ROW 1: EUROPE | MIDDLE EAST | ASIA MARKETS ==================== -->
+  <section class="grid-row first">
 
-    <!-- LEAD HERO 1: EUROPE — KYIV MOURNS & 40-NATION PARIS SHADOW FLEET SUMMIT -->
-    <article class="hero-card">
-      <div class="hero-art">
-        <svg viewBox="0 0 562 202" xmlns="http://www.w3.org/2000/svg">
+    <!-- 1. EUROPE: KYIV MOURNS & 40-NATION PARIS SHADOW FLEET SUMMIT -->
+    <article class="card">
+      <div class="art-box">
+        <svg viewBox="0 0 314 142" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#091625"/>
-              <stop offset="58%" stop-color="#14324C"/>
+              <stop offset="65%" stop-color="#173854"/>
               <stop offset="100%" stop-color="#1F4D67"/>
             </linearGradient>
-            <linearGradient id="ocean1" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0F2D43"/>
-              <stop offset="100%" stop-color="#071624"/>
-            </linearGradient>
-            <radialGradient id="rad1" cx="53%" cy="56%" r="50%">
+            <radialGradient id="rad1" cx="52%" cy="58%" r="48%">
               <stop offset="0%" stop-color="#F2B441" stop-opacity="0.34"/>
-              <stop offset="55%" stop-color="#2FC0CB" stop-opacity="0.16"/>
-              <stop offset="100%" stop-color="#2FC0CB" stop-opacity="0"/>
+              <stop offset="60%" stop-color="#35C4CF" stop-opacity="0.14"/>
+              <stop offset="100%" stop-color="#35C4CF" stop-opacity="0"/>
             </radialGradient>
-            <linearGradient id="beamR" x1="1" y1="1" x2="0" y2="0">
-              <stop offset="0%" stop-color="#FFF0B8" stop-opacity="0.34"/>
-              <stop offset="100%" stop-color="#FFF0B8" stop-opacity="0"/>
-            </linearGradient>
-            <linearGradient id="beamL" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0%" stop-color="#9BEAF2" stop-opacity="0.3"/>
-              <stop offset="100%" stop-color="#9BEAF2" stop-opacity="0"/>
-            </linearGradient>
           </defs>
+          <rect width="314" height="142" fill="url(#sky1)"/>
+          <rect width="314" height="142" fill="url(#rad1)"/>
 
-          <rect width="562" height="202" fill="url(#sky1)"/>
-          <g stroke="#6FB7C8" stroke-opacity="0.11" stroke-width="1">
-            <line x1="0" y1="42" x2="562" y2="42"/>
-            <line x1="0" y1="84" x2="562" y2="84"/>
-            <line x1="94" y1="0" x2="94" y2="132"/>
-            <line x1="188" y1="0" x2="188" y2="132"/>
-            <line x1="282" y1="0" x2="282" y2="132"/>
-            <line x1="376" y1="0" x2="376" y2="132"/>
-            <line x1="470" y1="0" x2="470" y2="132"/>
+          <g fill="none" transform="translate(160,84)">
+            <circle r="34" stroke="#F0B13D" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <circle r="66" stroke="#48CBD6" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.65"/>
+            <circle r="98" stroke="#48CBD6" stroke-width="1" opacity="0.3"/>
           </g>
 
-          <path d="M0,114 Q85,96 170,110 T350,102 T562,110 L562,130 L0,130 Z" fill="#102539" opacity="0.72"/>
-          <rect width="562" height="202" fill="url(#rad1)"/>
+          <rect x="0" y="94" width="314" height="48" fill="#0B2235"/>
+          <line x1="0" y1="94" x2="314" y2="94" stroke="#62B6C9" stroke-width="1" opacity="0.48"/>
 
-          <!-- Maritime Radar Rings -->
-          <g fill="none" transform="translate(290,114)">
-            <circle r="46" stroke="#F0B13D" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.9"/>
-            <circle r="86" stroke="#48CBD6" stroke-width="1.3" stroke-dasharray="7 5" opacity="0.65"/>
-            <circle r="130" stroke="#48CBD6" stroke-width="1" stroke-dasharray="3 6" opacity="0.42"/>
-            <path d="M0,0 L-105,-96 A142,142 0 0,1 20,-140 Z" fill="#48CBD6" opacity="0.11"/>
+          <path d="M98,56 C88,44 72,40 50,37 C30,34 16,26 4,18 C18,34 42,45 72,50 Z" fill="#09121C" opacity="0.65"/>
+
+          <g transform="translate(64, 46)">
+            <rect x="18" y="22" width="26" height="22" fill="#25313E"/>
+            <rect x="22" y="14" width="18" height="9" fill="#354556"/>
+            <rect x="24" y="16" width="4" height="2.5" fill="#F5C051"/>
+            <rect x="31" y="16" width="4" height="2.5" fill="#F5C051"/>
+            <path d="M26,14 L28,5 L36,5 L37,14 Z" fill="#161E26"/>
+            <rect x="27.5" y="7.5" width="9" height="3" fill="#C43125"/>
+            <rect x="46" y="38" width="128" height="6" fill="#202B37"/>
+            <line x1="112" y1="38" x2="112" y2="22" stroke="#92A5B8" stroke-width="1.8"/>
+            <line x1="112" y1="24" x2="132" y2="31" stroke="#92A5B8" stroke-width="1.4"/>
+            <path d="M8,43 L194,43 L206,50 L192,62 L14,62 L5,52 Z" fill="#171F28" stroke="#080D13" stroke-width="1.2"/>
+            <path d="M11,55 L200,55 L192,62 L14,62 Z" fill="#A82F23"/>
           </g>
 
-          <!-- Cutter Searchlights -->
-          <polygon points="480,144 270,96 250,130" fill="url(#beamR)"/>
-          <polygon points="68,148 224,104 238,134" fill="url(#beamL)"/>
-
-          <!-- Ocean -->
-          <rect x="0" y="128" width="562" height="74" fill="url(#ocean1)"/>
-          <line x1="0" y1="128" x2="562" y2="128" stroke="#6BC0D4" stroke-width="1.2" opacity="0.48"/>
-
-          <!-- Tanker Smoke Plume -->
-          <path d="M164,74 C152,58 130,52 100,48 C68,44 42,34 16,24 C36,44 70,58 108,64 C134,68 148,76 158,82 Z" fill="#09121C" opacity="0.66"/>
-
-          <!-- Aging "Shadow Fleet" Oil Tanker -->
-          <g transform="translate(114, 62)">
-            <rect x="26" y="30" width="42" height="28" fill="#25313E" stroke="#0C1219" stroke-width="1.2"/>
-            <rect x="32" y="19" width="30" height="13" fill="#344252"/>
-            <rect x="20" y="22" width="52" height="5.5" fill="#4B5D70"/>
-            <rect x="36" y="23" width="5" height="2.8" fill="#F5C051"/>
-            <rect x="44" y="23" width="5" height="2.8" fill="#F5C051"/>
-            <rect x="52" y="23" width="5" height="2.8" fill="#F5C051"/>
-            <path d="M38,19 L42,6 L54,6 L56,19 Z" fill="#172029"/>
-            <rect x="41" y="10" width="13" height="3.8" fill="#C43125"/>
-            <line x1="48" y1="6" x2="48" y2="-8" stroke="#A6BBCF" stroke-width="1.5"/>
-            <rect x="72" y="50" width="214" height="8" fill="#202B37"/>
-            <line x1="74" y1="53" x2="286" y2="53" stroke="#8CA0B3" stroke-width="1.5"/>
-            <line x1="178" y1="44" x2="178" y2="22" stroke="#92A5B8" stroke-width="2.1"/>
-            <line x1="178" y1="24" x2="208" y2="34" stroke="#92A5B8" stroke-width="1.6"/>
-            <path d="M8,57 L324,57 L342,66 L320,84 L18,84 L4,70 Z" fill="#161E27" stroke="#080D13" stroke-width="1.4"/>
-            <path d="M12,74 L332,74 L320,84 L18,84 Z" fill="#A82F23"/>
-            <g stroke="#C64B3A" stroke-width="1.8" opacity="0.52">
-              <line x1="90" y1="59" x2="88" y2="74"/><line x1="154" y1="59" x2="152" y2="74"/>
-              <line x1="214" y1="59" x2="213" y2="74"/><line x1="270" y1="59" x2="268" y2="74"/>
-            </g>
+          <g transform="translate(248, 106)">
+            <path d="M2,11 L46,11 L54,6 L50,17 L6,17 Z" fill="#E3EDF4"/>
+            <rect x="16" y="4" width="16" height="7" fill="#FFFFFF"/>
+            <polygon points="34,11 40,11 36,17 30,17" fill="#C43125"/>
+          </g>
+          <g transform="translate(14, 108)">
+            <path d="M0,7 L10,11 L42,11 L38,16 L5,16 Z" fill="#D2DFEA"/>
+            <rect x="14" y="5" width="14" height="6" fill="#F2F6FA"/>
+            <polygon points="9,11 14,11 17,16 12,16" fill="#C43125"/>
           </g>
 
-          <!-- European Naval Boarding Cutters -->
-          <g transform="translate(448, 142)">
-            <path d="M4,15 L72,15 L85,8 L80,23 L10,23 Z" fill="#E1EBF2" stroke="#0D1924" stroke-width="1.2"/>
-            <rect x="24" y="6" width="24" height="9" fill="#FFFFFF"/>
-            <polygon points="52,15 60,15 55,23 47,23" fill="#C43125"/>
-            <polygon points="61,15 66,15 61,23 56,23" fill="#237A8C"/>
-          </g>
-          <g transform="translate(30, 144)">
-            <path d="M0,10 L15,15 L60,15 L54,22 L8,22 Z" fill="#CFDCE7" stroke="#0D1924" stroke-width="1.2"/>
-            <rect x="20" y="7" width="18" height="8" fill="#EEF3F7"/>
-            <polygon points="14,15 20,15 24,22 18,22" fill="#C43125"/>
-          </g>
+          <path d="M58,118 Q84,116 104,112" stroke="#F0B13D" stroke-width="1.6" stroke-dasharray="3 2.5" fill="none"/>
+          <path d="M248,117 Q230,115 216,112" stroke="#F0B13D" stroke-width="1.6" stroke-dasharray="3 2.5" fill="none"/>
+          <path d="M0,124 Q40,119 80,124 T160,124 T240,124 T314,124" stroke="#3E8BA0" stroke-width="1.6" fill="none" opacity="0.55"/>
+          <path d="M0,135 Q48,130 96,135 T192,135 T288,135 T314,134" stroke="#2D6E82" stroke-width="1.5" fill="none" opacity="0.55"/>
 
-          <!-- Dashed Intercept Arcs & Waves -->
-          <path d="M92,158 Q144,154 176,148" stroke="#F0B13D" stroke-width="1.9" stroke-dasharray="4 3" fill="none"/>
-          <path d="M448,157 Q418,153 394,148" stroke="#F0B13D" stroke-width="1.9" stroke-dasharray="4 3" fill="none"/>
-          <g fill="none" stroke-linecap="round">
-            <path d="M0,152 Q48,146 96,152 T192,152 T288,152 T384,152 T480,152 T562,152" stroke="#3E8BA0" stroke-width="1.8" opacity="0.5"/>
-            <path d="M120,148 Q276,153 450,147" stroke="#DFF3F7" stroke-width="2" opacity="0.72"/>
-            <path d="M14,174 Q74,167 134,174 T254,174 T374,174 T494,174 T562,173" stroke="#2D6E82" stroke-width="2" opacity="0.65"/>
-            <path d="M0,192 Q62,186 124,192 T248,192 T372,192 T496,192 T562,190" stroke="#4FA6B8" stroke-width="1.5" opacity="0.38"/>
-          </g>
+          <rect x="8" y="8" width="150" height="23" fill="#BD2E24" rx="2"/>
+          <text x="83" y="23.5" text-anchor="middle" fill="#FFF9F0" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.05em">PARIS · 40 NATIONS</text>
 
-          <!-- Clean Hero Stamps (Zero Micro-Text!) -->
-          <rect x="12" y="12" width="186" height="30" fill="#BD2E24" rx="2"/>
-          <text x="105" y="31.5" text-anchor="middle" fill="#FFF9F0" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="700" letter-spacing="0.06em">PARIS · 40 NATIONS</text>
-
-          <rect x="414" y="12" width="136" height="30" fill="#0B1622" fill-opacity="0.92" stroke="#F0B13D" stroke-width="1.3" rx="2"/>
-          <text x="482" y="31.5" text-anchor="middle" fill="#F6CB69" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700" letter-spacing="0.06em">KYIV MOURNS</text>
+          <rect x="200" y="8" width="106" height="23" fill="#0B1622" fill-opacity="0.92" stroke="#F0B13D" stroke-width="1.2" rx="2"/>
+          <text x="253" y="23.5" text-anchor="middle" fill="#F6CB69" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">KYIV MOURNS</text>
         </svg>
       </div>
-
-      <div class="hero-copy">
+      <div class="copy">
         <div class="eyebrow crimson"><span class="dot"></span>EUROPE · WAR &amp; DIPLOMACY</div>
-        <h2 class="hero-headline">Kyiv Mourns; 40 Nations Target Shadow Fleet</h2>
-        <p class="hero-deck">Kyiv holds Day of Mourning after strikes kill 13–15; France &amp; UK host Paris tanker-boarding summit as Moscow summons both envoys; Italy hit by general strike.</p>
+        <h2 class="headline">Kyiv Mourns; 40 Nations<br>Target Shadow Fleet</h2>
+        <p class="deck">Kyiv holds Day of Mourning after strikes kill 13–15; Paris summit weighs tanker boardings as Moscow summons UK &amp; French envoys; Italy strikes.</p>
       </div>
     </article>
 
     <div class="v-rule"></div>
 
-    <!-- CO-LEAD 2: ASIA — MARKETS & BANKING (KOSPI -5.01% & RBI 6.00%) -->
-    <article class="hero-card">
-      <div class="hero-art">
-        <svg viewBox="0 0 401 202" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="mktBg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0D1420"/>
-              <stop offset="100%" stop-color="#172335"/>
-            </linearGradient>
-            <linearGradient id="crashFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#E84638" stop-opacity="0.52"/>
-              <stop offset="100%" stop-color="#E84638" stop-opacity="0.03"/>
-            </linearGradient>
-          </defs>
-
-          <rect width="401" height="202" fill="url(#mktBg)"/>
-
-          <!-- Clean Top Readout Strip -->
-          <rect x="0" y="0" width="401" height="68" fill="#091019" fill-opacity="0.82"/>
-          <line x1="0" y1="68" x2="401" y2="68" stroke="#2D4259" stroke-width="1.2"/>
-
-          <text x="16" y="19" fill="#9EB7CE" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.09em">SEOUL · KOSPI</text>
-          <text x="14" y="57" fill="#FF5A4A" font-family="IBM Plex Mono, monospace" font-size="42" font-weight="700" letter-spacing="-0.03em">−5.01%</text>
-
-          <rect x="236" y="10" width="152" height="23" fill="#152B40" stroke="#62B6CB" stroke-width="1.3" rx="2.5"/>
-          <text x="312" y="25.5" text-anchor="middle" fill="#B2E5F2" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700">NIKKEI −2.7%</text>
-
-          <rect x="236" y="38" width="152" height="23" fill="#2A1F0C" stroke="#F0B13D" stroke-width="1.3" rx="2.5"/>
-          <text x="312" y="53.5" text-anchor="middle" fill="#F8D072" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="700">RBI HIKE 6.00%</text>
-
-          <!-- Clean Chart Grid -->
-          <g stroke="#4C6480" stroke-opacity="0.16" stroke-width="1">
-            <line x1="0" y1="102" x2="401" y2="102"/>
-            <line x1="0" y1="138" x2="401" y2="138"/>
-            <line x1="0" y1="174" x2="401" y2="174"/>
-            <line x1="100" y1="68" x2="100" y2="202"/>
-            <line x1="200" y1="68" x2="200" y2="202"/>
-            <line x1="300" y1="68" x2="300" y2="202"/>
-          </g>
-
-          <!-- Nikkei Curve -->
-          <path d="M16,86 L92,92 L176,102 L268,116 L380,126" fill="none" stroke="#62B6CB" stroke-width="2.4" stroke-dasharray="5 3"/>
-
-          <!-- Trading Curb Line -->
-          <line x1="0" y1="146" x2="401" y2="146" stroke="#F0B13D" stroke-width="1.8" stroke-dasharray="6 4"/>
-          <rect x="14" y="127" width="160" height="20" fill="#F0B13D" rx="2"/>
-          <text x="94" y="140.5" text-anchor="middle" fill="#101720" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" letter-spacing="0.05em">TRADING CURB TRIPPED</text>
-
-          <!-- KOSPI Steep Plunge -->
-          <path d="M16,82 L82,87 L148,100 L204,124 L264,158 L322,172 L380,180 L380,202 L16,202 Z" fill="url(#crashFill)"/>
-          <path d="M16,82 L82,87 L148,100 L204,124 L264,158 L322,172 L380,180" fill="none" stroke="#F54E3E" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="380" cy="180" r="10" fill="#F54E3E" opacity="0.28"/>
-          <circle cx="380" cy="180" r="5" fill="#FFF7F5" stroke="#F54E3E" stroke-width="2.5"/>
-        </svg>
-      </div>
-
-      <div class="hero-copy">
-        <div class="eyebrow navy"><span class="dot"></span>ASIA · MARKETS &amp; CENTRAL BANKS</div>
-        <h2 class="colead-headline">AI Jitters Sink Tech; India Hikes Rate</h2>
-        <p class="hero-deck">Seoul’s KOSPI falls 5.01% (curbs tripped) &amp; Tokyo drops 2.7% on AI valuation fears; India’s RBI surprises with 50 bps hike to 6.00%.</p>
-      </div>
-    </article>
-
-  </section>
-
-  <!-- ==================== DOUBLE EDITORIAL RULE ==================== -->
-  <div class="double-divider">
-    <div class="thick"></div>
-    <div class="thin"></div>
-  </div>
-
-  <!-- ==================== ROW 2: MIDDLE EAST | OCEANIA | SE ASIA ==================== -->
-  <section class="grid-row">
-
-    <!-- 3. MIDDLE EAST: RIYADH MISSILE INTERCEPT & HORMUZ -->
+    <!-- 2. MIDDLE EAST: RIYADH MISSILE INTERCEPT, HORMUZ MINES & GAZA FLOODS -->
     <article class="card">
       <div class="art-box">
-        <svg viewBox="0 0 314 138" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 314 142" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#0A1222"/>
-              <stop offset="66%" stop-color="#192A44"/>
+              <stop offset="68%" stop-color="#192A44"/>
               <stop offset="100%" stop-color="#353B52"/>
             </linearGradient>
-            <radialGradient id="burst3" cx="50%" cy="50%" r="50%">
+            <radialGradient id="burst2" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stop-color="#FFFFFF"/>
               <stop offset="32%" stop-color="#FFCD59" stop-opacity="0.94"/>
               <stop offset="68%" stop-color="#E84A36" stop-opacity="0.46"/>
               <stop offset="100%" stop-color="#E84A36" stop-opacity="0"/>
             </radialGradient>
-            <linearGradient id="dome3" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id="dome2" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#4AD0DA" stop-opacity="0.28"/>
               <stop offset="100%" stop-color="#4AD0DA" stop-opacity="0"/>
             </linearGradient>
           </defs>
-          <rect width="314" height="138" fill="url(#sky3)"/>
+          <rect width="314" height="142" fill="url(#sky2)"/>
 
-          <path d="M46,138 A114,90 0 0,1 268,138 Z" fill="url(#dome3)"/>
-          <path d="M46,138 A114,90 0 0,1 268,138" fill="none" stroke="#53D2DC" stroke-width="1.8" stroke-dasharray="6 4"/>
+          <path d="M46,142 A114,92 0 0,1 268,142 Z" fill="url(#dome2)"/>
+          <path d="M46,142 A114,92 0 0,1 268,142" fill="none" stroke="#53D2DC" stroke-width="1.8" stroke-dasharray="6 4"/>
 
-          <!-- Incoming Crimson Missile & Cyan Interceptor -->
-          <path d="M6,34 Q82,36 148,52" fill="none" stroke="#F04B3A" stroke-width="3.2" stroke-dasharray="6 4" stroke-linecap="round"/>
-          <path d="M222,130 Q192,88 150,53" fill="none" stroke="#7AEBF2" stroke-width="2.8" stroke-linecap="round"/>
-          <path d="M222,130 Q192,88 150,53" fill="none" stroke="#FFFFFF" stroke-width="1.1"/>
+          <path d="M8,36 Q84,38 148,54" fill="none" stroke="#F04B3A" stroke-width="3.2" stroke-dasharray="6 4" stroke-linecap="round"/>
+          <path d="M222,134 Q192,92 150,55" fill="none" stroke="#7AEBF2" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M222,134 Q192,92 150,55" fill="none" stroke="#FFFFFF" stroke-width="1.1"/>
 
-          <!-- Mid-Air Interception Starburst -->
-          <circle cx="150" cy="52" r="28" fill="url(#burst3)"/>
+          <circle cx="150" cy="54" r="28" fill="url(#burst2)"/>
           <g stroke="#FFF6CC" stroke-width="1.8" stroke-linecap="round">
-            <line x1="150" y1="36" x2="150" y2="68"/>
-            <line x1="134" y1="52" x2="166" y2="52"/>
-            <line x1="139" y1="41" x2="161" y2="63"/>
-            <line x1="161" y1="41" x2="139" y2="63"/>
+            <line x1="150" y1="38" x2="150" y2="70"/>
+            <line x1="134" y1="54" x2="166" y2="54"/>
+            <line x1="139" y1="43" x2="161" y2="65"/>
+            <line x1="161" y1="43" x2="139" y2="65"/>
           </g>
-          <circle cx="150" cy="52" r="5" fill="#FFFFFF"/>
+          <circle cx="150" cy="54" r="5" fill="#FFFFFF"/>
 
-          <!-- Iconic Riyadh Skyline -->
-          <path d="M0,138 L0,112 L28,112 L28,102 L56,102 L56,114 L84,114 L84,98 L106,98 L106,138 Z" fill="#0B1320"/>
-          <path d="M196,138 L196,106 L226,106 L226,92 L250,92 L250,108 L278,108 L278,98 L314,98 L314,138 Z" fill="#0B1320"/>
-          <polygon points="104,138 114,82 124,138" fill="#14243B" stroke="#53779B" stroke-width="0.8"/>
-          <circle cx="114" cy="92" r="2.8" fill="#E8A938"/>
-          <path d="M142,138 L145,70 L151,70 L151,82 Q157,90 163,82 L163,70 L169,70 L172,138 Z" fill="#182C47" stroke="#75A3C8" stroke-width="1"/>
-          <rect x="147" y="71.5" width="20" height="2.6" fill="#8ADAF0"/>
+          <path d="M0,142 L0,115 L28,115 L28,105 L54,105 L54,117 L80,117 L80,101 L106,101 L106,142 Z" fill="#0B1320"/>
+          <path d="M196,142 L196,109 L226,109 L226,95 L250,95 L250,111 L278,111 L278,101 L314,101 L314,142 Z" fill="#0B1320"/>
+          <polygon points="104,142 114,85 124,142" fill="#14243B" stroke="#53779B" stroke-width="0.8"/>
+          <circle cx="114" cy="95" r="2.8" fill="#E8A938"/>
+          <path d="M142,142 L145,73 L151,73 L151,85 Q157,93 163,85 L163,73 L169,73 L172,142 Z" fill="#182C47" stroke="#75A3C8" stroke-width="1"/>
+          <rect x="147" y="74.5" width="20" height="2.6" fill="#8ADAF0"/>
           <g fill="#EBC066" opacity="0.72">
-            <rect x="149" y="96" width="4" height="2"/><rect x="159" y="96" width="4" height="2"/>
-            <rect x="149" y="106" width="4" height="2"/><rect x="159" y="106" width="4" height="2"/>
-            <rect x="149" y="116" width="4" height="2"/><rect x="159" y="116" width="4" height="2"/>
+            <rect x="149" y="100" width="4" height="2"/><rect x="159" y="100" width="4" height="2"/>
+            <rect x="149" y="110" width="4" height="2"/><rect x="159" y="110" width="4" height="2"/>
+            <rect x="149" y="120" width="4" height="2"/><rect x="159" y="120" width="4" height="2"/>
           </g>
 
-          <!-- Clean Single Stamp -->
-          <rect x="8" y="8" width="142" height="24" fill="#C6571B" rx="2"/>
-          <text x="79" y="24" text-anchor="middle" fill="#FFF9F0" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" letter-spacing="0.05em">RIYADH · HORMUZ</text>
+          <rect x="8" y="8" width="138" height="23" fill="#C6571B" rx="2"/>
+          <text x="77" y="23.5" text-anchor="middle" fill="#FFF9F0" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.05em">RIYADH · HORMUZ</text>
+
+          <rect x="198" y="8" width="108" height="23" fill="#0B1622" fill-opacity="0.92" stroke="#53D2DC" stroke-width="1.2" rx="2"/>
+          <text x="252" y="23.5" text-anchor="middle" fill="#9AEBF2" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">GAZA FLOODS</text>
         </svg>
       </div>
       <div class="copy">
-        <div class="eyebrow orange"><span class="dot"></span>MIDDLE EAST · SECURITY &amp; GAZA</div>
-        <h3 class="headline">Riyadh Downs Missile;<br>Hormuz Mine Claim</h3>
-        <p class="deck">Saudi defenses intercept Houthi missile (4 hurt); IRGC claims 3 Hormuz tankers hit mines; winter floods swamp Gaza tents as UN urges aid.</p>
+        <div class="eyebrow orange"><span class="dot"></span>MIDDLE EAST · GULF &amp; GAZA</div>
+        <h2 class="headline">Riyadh Missile Downed;<br>Hormuz Mine Claim</h2>
+        <p class="deck">Saudi defenses intercept Houthi missile (4 hurt); Iran’s IRGC claims 3 tankers hit mines in Hormuz; winter floods swamp Gaza tents as UN urges aid.</p>
       </div>
     </article>
 
     <div class="v-rule"></div>
 
-    <!-- 4. OCEANIA: SYDNEY 40°C+ HEATWAVE & WOOLWORTHS 14M BREACH -->
+    <!-- 3. ASIA MARKETS & BANKING: KOSPI -5.01% & RBI 6.00% HIKE -->
     <article class="card">
       <div class="art-box">
-        <svg viewBox="0 0 314 138" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 314 142" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="mkt3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0D1420"/>
+              <stop offset="100%" stop-color="#172335"/>
+            </linearGradient>
+            <linearGradient id="redFill3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E84638" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#E84638" stop-opacity="0.03"/>
+            </linearGradient>
+          </defs>
+          <rect width="314" height="142" fill="url(#mkt3)"/>
+
+          <rect x="0" y="0" width="314" height="53" fill="#091019" fill-opacity="0.84"/>
+          <line x1="0" y1="53" x2="314" y2="53" stroke="#2D4259" stroke-width="1"/>
+          <text x="12" y="15.5" fill="#9EB7CE" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="700" letter-spacing="0.08em">SEOUL · KOSPI</text>
+          <text x="12" y="44" fill="#FF5A4A" font-family="IBM Plex Mono, monospace" font-size="34" font-weight="700" letter-spacing="-0.03em">−5.01%</text>
+
+          <rect x="180" y="7" width="124" height="19" fill="#152B40" stroke="#62B6CB" stroke-width="1.2" rx="2"/>
+          <text x="242" y="20" text-anchor="middle" fill="#B2E5F2" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">NIKKEI −2.7%</text>
+
+          <rect x="180" y="30" width="124" height="19" fill="#291E0D" stroke="#F0B13D" stroke-width="1.2" rx="2"/>
+          <text x="242" y="43" text-anchor="middle" fill="#F7CE70" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">RBI HIKE 6.00%</text>
+
+          <g stroke="#4C6480" stroke-opacity="0.18" stroke-width="1">
+            <line x1="0" y1="82" x2="314" y2="82"/>
+            <line x1="0" y1="112" x2="314" y2="112"/>
+            <line x1="78" y1="53" x2="78" y2="142"/>
+            <line x1="156" y1="53" x2="156" y2="142"/>
+            <line x1="234" y1="53" x2="234" y2="142"/>
+          </g>
+
+          <path d="M14,66 L76,70 L144,78 L216,90 L298,98" fill="none" stroke="#62B6CB" stroke-width="2.1" stroke-dasharray="4 3"/>
+
+          <line x1="0" y1="105" x2="314" y2="105" stroke="#F0B13D" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <rect x="12" y="88" width="136" height="17" fill="#F0B13D" rx="2"/>
+          <text x="80" y="100" text-anchor="middle" fill="#101720" font-family="IBM Plex Mono, monospace" font-size="9.8" font-weight="700">TRADING CURB TRIPPED</text>
+
+          <path d="M14,62 L66,66 L118,76 L162,96 L206,118 L254,126 L298,130 L298,142 L14,142 Z" fill="url(#redFill3)"/>
+          <path d="M14,62 L66,66 L118,76 L162,96 L206,118 L254,126 L298,130" fill="none" stroke="#F54E3E" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="298" cy="130" r="4.5" fill="#FFF7F5" stroke="#F54E3E" stroke-width="2.2"/>
+        </svg>
+      </div>
+      <div class="copy">
+        <div class="eyebrow navy"><span class="dot"></span>ASIA · MARKETS &amp; CENTRAL BANKS</div>
+        <h2 class="headline">AI Jitters Sink Tech;<br>India Hikes Rate 50 bps</h2>
+        <p class="deck">Seoul’s KOSPI drops 5.01% with trading curbs &amp; Tokyo falls 2.7% on AI valuation fears; India’s RBI surprises with 50 bps hike to 6.00%.</p>
+      </div>
+    </article>
+
+  </section>
+
+  <div class="row-divider"></div>
+
+  <!-- ==================== ROW 2: AMERICAS | AFRICA | OCEANIA ==================== -->
+  <section class="grid-row">
+
+    <!-- 4. AMERICAS: DOORDASH AI BREACH, U.S. JOBS DAY & LATIN AMERICA -->
+    <article class="card">
+      <div class="art-box">
+        <svg viewBox="0 0 314 142" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="amBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0B2222"/>
+              <stop offset="100%" stop-color="#143D38"/>
+            </linearGradient>
+          </defs>
+          <rect width="314" height="142" fill="url(#amBg)"/>
+
+          <!-- Subtle Financial Bars Behind Capitol -->
+          <g fill="#2C8272" opacity="0.28">
+            <rect x="16" y="92" width="18" height="50"/>
+            <rect x="42" y="72" width="18" height="70"/>
+            <rect x="68" y="60" width="18" height="82"/>
+            <rect x="94" y="80" width="18" height="62"/>
+            <rect x="120" y="88" width="18" height="54" fill="#50D9B0" opacity="0.65"/>
+          </g>
+
+          <!-- U.S. Capitol / Treasury Architectural Dome Silhouette -->
+          <g transform="translate(88, 34)">
+            <rect x="-38" y="74" width="76" height="34" fill="#174942" stroke="#7AD6BE" stroke-width="1"/>
+            <path d="M-25,74 C-25,43 25,43 25,74 Z" fill="#23655B" stroke="#8CE3CC" stroke-width="1.2"/>
+            <rect x="-6" y="33" width="12" height="12" fill="#8CE3CC"/>
+            <line x1="0" y1="22" x2="0" y2="33" stroke="#8CE3CC" stroke-width="1.7"/>
+            <g fill="#8CE3CC" opacity="0.88">
+              <rect x="-30" y="80" width="5.5" height="22"/>
+              <rect x="-16" y="80" width="5.5" height="22"/>
+              <rect x="-2.7" y="80" width="5.5" height="22"/>
+              <rect x="10.5" y="80" width="5.5" height="22"/>
+              <rect x="24.5" y="80" width="5.5" height="22"/>
+            </g>
+          </g>
+
+          <!-- Bold Cracked Crimson Cyber Shield (Right Side — Pure Visual Impact!) -->
+          <g transform="translate(234, 82)">
+            <g stroke="#50D6AE" stroke-width="1.4" opacity="0.52">
+              <line x1="-50" y1="-16" x2="-32" y2="-16"/><circle cx="-52" cy="-16" r="2.4" fill="#50D6AE"/>
+              <line x1="-54" y1="8" x2="-34" y2="8"/><circle cx="-56" cy="8" r="2.4" fill="#50D6AE"/>
+              <line x1="32" y1="-12" x2="50" y2="-12"/><circle cx="52" cy="-12" r="2.4" fill="#50D6AE"/>
+              <line x1="32" y1="12" x2="50" y2="12"/><circle cx="52" cy="12" r="2.4" fill="#50D6AE"/>
+            </g>
+            <path d="M0,-36 L30,-23 L30,7 C30,26 0,41 0,41 C0,41 -30,26 -30,7 L-30,-23 Z" fill="#A82720" stroke="#FF9B8F" stroke-width="2"/>
+            <polyline points="4,-22 -8,-3 6,-3 -6,21" fill="none" stroke="#FFF6D6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Clean Bold Stamps (Zero 8px Micro-Text!) -->
+          <rect x="8" y="8" width="112" height="23" fill="#196953" rx="2"/>
+          <text x="64" y="23.5" text-anchor="middle" fill="#FFF9F0" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.06em">AMERICAS</text>
+
+          <rect x="164" y="8" width="142" height="23" fill="#240D10" fill-opacity="0.94" stroke="#F05648" stroke-width="1.3" rx="2"/>
+          <text x="235" y="23.5" text-anchor="middle" fill="#FF9286" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" letter-spacing="0.04em">AI CYBER BREACH</text>
+        </svg>
+      </div>
+      <div class="copy">
+        <div class="eyebrow forest"><span class="dot"></span>AMERICAS · CYBER &amp; ECONOMY</div>
+        <h2 class="headline">DoorDash AI Breach;<br>U.S. Jobs &amp; LatAm Talks</h2>
+        <p class="deck">DoorDash discloses cyberattack using automated AI tools; U.S. markets brace for Nov payrolls before Fed; Brazil &amp; Venezuela restart trade talks.</p>
+      </div>
+    </article>
+
+    <div class="v-rule"></div>
+
+    <!-- 5. AFRICA: UAE EXITS SUDAN QUAD, CAIRO TALKS & HORN FAMINE ALERT -->
+    <article class="card">
+      <div class="art-box">
+        <svg viewBox="0 0 314 142" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="afBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E170E"/>
+              <stop offset="100%" stop-color="#352614"/>
+            </linearGradient>
+            <radialGradient id="hornGlow" cx="46%" cy="64%" r="48%">
+              <stop offset="0%" stop-color="#E84E35" stop-opacity="0.56"/>
+              <stop offset="100%" stop-color="#352614" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="314" height="142" fill="url(#afBg)"/>
+
+          <g stroke="#E3B364" stroke-opacity="0.14" stroke-width="0.9">
+            <line x1="0" y1="48" x2="314" y2="48"/>
+            <line x1="0" y1="96" x2="314" y2="96"/>
+            <line x1="104" y1="0" x2="104" y2="142"/>
+            <line x1="208" y1="0" x2="208" y2="142"/>
+          </g>
+
+          <!-- Full-Bleed Egypt / Sudan / Horn of Africa Silhouette -->
+          <path d="M26,4 L156,4 L172,34 L194,64 L244,82 L222,118 L180,138 L114,138 L68,118 L36,78 Z" fill="#C9A875" opacity="0.34" stroke="#E5C07B" stroke-width="1.4"/>
+          <path d="M204,4 L314,4 L314,76 L248,66 L216,32 Z" fill="#C9A875" opacity="0.18" stroke="#E5C07B" stroke-width="1"/>
+          <path d="M134,8 Q144,44 132,76 Q124,106 134,138" fill="none" stroke="#53C7D6" stroke-width="2.4" opacity="0.88"/>
+          <rect width="314" height="142" fill="url(#hornGlow)"/>
+
+          <!-- Cairo Beacon -->
+          <g transform="translate(138, 28)">
+            <circle r="13" fill="#F0B13D" opacity="0.28"/>
+            <circle r="5.5" fill="#F6CA64" stroke="#1E170E" stroke-width="1.4"/>
+            <text x="15" y="4" fill="#FCE097" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700">CAIRO</text>
+          </g>
+
+          <!-- Sudan Crisis Epicenter -->
+          <g transform="translate(148, 88)">
+            <circle r="24" fill="none" stroke="#F05646" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <circle r="11" fill="#E34334" opacity="0.52"/>
+            <circle r="5" fill="#FF7363" stroke="#FFF7F2" stroke-width="1.4"/>
+          </g>
+
+          <!-- Crisp Broken 4-Arc Quad Graphic (Pure Iconography, Zero Tiny Boxes!) -->
+          <g transform="translate(262, 102)">
+            <path d="M-20,-10 A22,22 0 0,1 -2,-22" fill="none" stroke="#62B6CB" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M6,-21 A22,22 0 0,1 21,-5" fill="none" stroke="#52C99A" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M20,6 A22,22 0 0,1 2,22" fill="none" stroke="#F0B13D" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M-12,24 A22,22 0 0,1 -26,8" fill="none" stroke="#E84B3C" stroke-width="4.5" stroke-dasharray="4 3" stroke-linecap="round"/>
+            <text x="0" y="4" text-anchor="middle" fill="#FCE8C5" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700">QUAD</text>
+          </g>
+
+          <rect x="8" y="8" width="122" height="23" fill="#9A6011" rx="2"/>
+          <text x="69" y="23.5" text-anchor="middle" fill="#FFF9F0" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.05em">SUDAN · CAIRO</text>
+
+          <rect x="192" y="8" width="114" height="23" fill="#3B1210" fill-opacity="0.94" stroke="#E84A3A" stroke-width="1.3" rx="2"/>
+          <text x="249" y="23.5" text-anchor="middle" fill="#FFA196" font-family="IBM Plex Mono, monospace" font-size="10.8" font-weight="700">FAMINE ALERT</text>
+        </svg>
+      </div>
+      <div class="copy">
+        <div class="eyebrow ochre"><span class="dot"></span>AFRICA · DIPLOMACY &amp; HUMANITARIAN</div>
+        <h2 class="headline">UAE Exits Sudan Quad;<br>Horn Famine Alert</h2>
+        <p class="deck">UAE leaves 4-nation Sudan Quad as 20+ nations convene in Cairo for a ceasefire; UN warns famine alarms flash red across Sudan &amp; Somalia.</p>
+      </div>
+    </article>
+
+    <div class="v-rule"></div>
+
+    <!-- 6. OCEANIA: SYDNEY 40°C+ HEATWAVE & WOOLWORTHS 14M BREACH -->
+    <article class="card">
+      <div class="art-box">
+        <svg viewBox="0 0 314 142" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="sydSky" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#3E101E"/>
@@ -646,109 +659,49 @@
               <stop offset="100%" stop-color="#E04328" stop-opacity="0"/>
             </radialGradient>
           </defs>
-          <rect width="314" height="138" fill="url(#sydSky)"/>
+          <rect width="314" height="142" fill="url(#sydSky)"/>
 
-          <!-- Giant Blazing Early-Summer Sun -->
-          <circle cx="158" cy="70" r="68" fill="url(#sydSun)"/>
-          <circle cx="158" cy="70" r="30" fill="#FFF2B2"/>
+          <circle cx="152" cy="72" r="66" fill="url(#sydSun)"/>
+          <circle cx="152" cy="72" r="29" fill="#FFF2B2"/>
 
-          <!-- Panoramic Heat Shimmer Waves -->
           <g fill="none" stroke="#FFE39E" stroke-width="1.4" opacity="0.45">
-            <path d="M8,52 Q42,45 76,52 T144,52 T212,52 T280,52 T314,52"/>
-            <path d="M16,68 Q52,61 88,68 T160,68 T232,68 T304,68"/>
+            <path d="M8,54 Q42,47 76,54 T144,54 T212,54 T280,54 T314,54"/>
+            <path d="M16,70 Q52,63 88,70 T160,70 T232,70 T304,70"/>
           </g>
 
-          <!-- Full-Bleed Sydney Harbour Bridge Silhouette -->
-          <path d="M12,114 Q74,48 144,114" fill="none" stroke="#220B13" stroke-width="5.5"/>
-          <path d="M24,114 Q74,62 132,114" fill="none" stroke="#220B13" stroke-width="2.6"/>
-          <line x1="8" y1="109" x2="154" y2="109" stroke="#220B13" stroke-width="3.8"/>
-          <rect x="12" y="90" width="11" height="26" fill="#220B13"/>
-          <rect x="134" y="90" width="11" height="26" fill="#220B13"/>
+          <!-- Full-Bleed Sydney Harbour Bridge -->
+          <path d="M10,118 Q70,52 138,118" fill="none" stroke="#220B13" stroke-width="5.5"/>
+          <path d="M22,118 Q70,66 126,118" fill="none" stroke="#220B13" stroke-width="2.6"/>
+          <line x1="6" y1="113" x2="148" y2="113" stroke="#220B13" stroke-width="3.8"/>
+          <rect x="10" y="94" width="11" height="26" fill="#220B13"/>
+          <rect x="128" y="94" width="11" height="26" fill="#220B13"/>
 
-          <!-- Full-Bleed Iconic Sydney Opera House Sails -->
-          <g transform="translate(152, 68)" fill="#1D0A12">
+          <!-- Full-Bleed Sydney Opera House Sails -->
+          <g transform="translate(148, 72)" fill="#1D0A12">
             <path d="M0,48 C10,16 32,7 48,5 C38,22 40,38 45,48 Z"/>
             <path d="M30,48 C40,14 66,2 84,0 C74,22 76,36 81,48 Z"/>
             <path d="M68,48 C78,26 98,16 114,15 C106,28 108,38 112,48 Z"/>
             <rect x="-12" y="45" width="142" height="9"/>
           </g>
 
-          <!-- Harbour Reflection Plane -->
-          <rect x="0" y="116" width="314" height="22" fill="#170812"/>
-          <line x1="88" y1="126" x2="232" y2="126" stroke="#F4933E" stroke-width="1.8" opacity="0.6"/>
+          <rect x="0" y="120" width="314" height="22" fill="#170812"/>
+          <line x1="88" y1="130" x2="232" y2="130" stroke="#F4933E" stroke-width="1.8" opacity="0.6"/>
 
-          <!-- Crisp Big Badges (Ultra-Legible at 300px!) -->
-          <rect x="8" y="8" width="96" height="24" fill="#9B2855" rx="2"/>
-          <text x="56" y="24" text-anchor="middle" fill="#FFF9F0" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" letter-spacing="0.06em">SYDNEY</text>
+          <!-- Two Clean Giant Stamps (Zero Micro-Text!) -->
+          <rect x="8" y="8" width="96" height="23" fill="#9B2855" rx="2"/>
+          <text x="56" y="23.5" text-anchor="middle" fill="#FFF9F0" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.06em">SYDNEY</text>
 
           <rect x="206" y="8" width="100" height="36" fill="#1A080F" fill-opacity="0.92" stroke="#FFAE3D" stroke-width="1.5" rx="3"/>
           <text x="256" y="34.5" text-anchor="middle" fill="#FF7345" font-family="IBM Plex Mono, monospace" font-size="25" font-weight="700">40°C+</text>
+
+          <rect x="8" y="114" width="126" height="21" fill="#1D0A1B" fill-opacity="0.92" stroke="#E8528A" stroke-width="1.2" rx="2"/>
+          <text x="71" y="128" text-anchor="middle" fill="#F9B5D2" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700">14M DATA BREACH</text>
         </svg>
       </div>
       <div class="copy">
-        <div class="eyebrow magenta"><span class="dot"></span>OCEANIA · HEATWAVE &amp; CYBER</div>
-        <h3 class="headline">Sydney Tops 40°C;<br>Woolworths 14M Hack</h3>
-        <p class="deck">Early-summer heatwave triggers NSW total fire bans &amp; cooling hubs; supermarket giant Woolworths discloses ~14M customer data breach.</p>
-      </div>
-    </article>
-
-    <div class="v-rule"></div>
-
-    <!-- 5. SOUTHEAST ASIA: PAPUA UNREST TOLL HITS 62 -->
-    <article class="card">
-      <div class="art-box">
-        <svg viewBox="0 0 314 138" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="papSea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0B1F30"/>
-              <stop offset="100%" stop-color="#14354D"/>
-            </linearGradient>
-            <radialGradient id="papPulse" cx="56%" cy="56%" r="44%">
-              <stop offset="0%" stop-color="#FF5E4A" stop-opacity="0.72"/>
-              <stop offset="50%" stop-color="#D43025" stop-opacity="0.28"/>
-              <stop offset="100%" stop-color="#14354D" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <rect width="314" height="138" fill="url(#papSea)"/>
-
-          <!-- Cartographic Sea Grid -->
-          <g stroke="#78C2D6" stroke-opacity="0.16" stroke-width="0.9">
-            <line x1="0" y1="46" x2="314" y2="46"/>
-            <line x1="0" y1="92" x2="314" y2="92"/>
-            <line x1="78" y1="0" x2="78" y2="138"/>
-            <line x1="156" y1="0" x2="156" y2="138"/>
-            <line x1="234" y1="0" x2="234" y2="138"/>
-          </g>
-
-          <!-- Full-Bleed Indonesian Archipelago & New Guinea / Papua Silhouette -->
-          <g fill="#DED2BA" stroke="#0B1C2B" stroke-width="1.3">
-            <!-- Maluku / Sulawesi Edge (West) -->
-            <path d="M-4,44 L18,48 L26,64 L10,74 L-4,68 Z"/>
-            <path d="M36,76 L58,72 L66,82 L44,88 Z"/>
-            <!-- Papua / Western New Guinea Bird's Head & Main Island -->
-            <path d="M74,48 L106,38 L136,48 L124,62 L152,58 L204,64 L254,82 L292,106 L278,118 L236,104 L196,104 L154,96 L118,86 L86,74 Z"/>
-          </g>
-
-          <!-- Dramatic Crisis Epicenter Pulse Over Papua -->
-          <rect width="314" height="138" fill="url(#papPulse)"/>
-          <g transform="translate(174, 78)">
-            <circle r="36" fill="none" stroke="#F55B4A" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.82"/>
-            <circle r="20" fill="none" stroke="#FF8D7E" stroke-width="1.6"/>
-            <circle r="7" fill="#FF4B3B" stroke="#FFF8F0" stroke-width="2"/>
-          </g>
-
-          <!-- Clean Prominent Stamps -->
-          <rect x="8" y="8" width="154" height="24" fill="#1A4875" rx="2"/>
-          <text x="85" y="24" text-anchor="middle" fill="#FFF9F0" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.05em">PAPUA · INDONESIA</text>
-
-          <rect x="190" y="8" width="116" height="36" fill="#210B0E" fill-opacity="0.94" stroke="#F04D3E" stroke-width="1.5" rx="3"/>
-          <text x="248" y="34" text-anchor="middle" fill="#FF6E5E" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="700">62 DEAD</text>
-        </svg>
-      </div>
-      <div class="copy">
-        <div class="eyebrow navy"><span class="dot"></span>SE ASIA · UNREST &amp; POLITICS</div>
-        <h3 class="headline">Papua Toll Hits 62;<br>Duterte Takes Stand</h3>
-        <p class="deck">Indonesian police put Papua riot toll at 62; VP Sara Duterte testifies in Manila impeachment trial as Kim Jong Un returns from China.</p>
+        <div class="eyebrow magenta"><span class="dot"></span>OCEANIA · WEATHER &amp; CYBER</div>
+        <h2 class="headline">Sydney Tops 40°C;<br>Woolworths 14M Hack</h2>
+        <p class="deck">Early-summer heatwave triggers NSW total fire bans &amp; cooling hubs; supermarket giant Woolworths discloses cyberattack exposing ~14M records.</p>
       </div>
     </article>
 
@@ -756,193 +709,166 @@
 
   <div class="row-divider"></div>
 
-  <!-- ==================== ROW 3: AFRICA | AMERICAS | UNITED NATIONS & GLOBAL ==================== -->
+  <!-- ==================== ROW 3: SE ASIA | UNITED NATIONS | GLOBAL CLIMATE ==================== -->
   <section class="grid-row">
 
-    <!-- 6. AFRICA: SUDAN QUAD FRACTURE & HORN FAMINE ALERT -->
+    <!-- 7. SE ASIA & EAST ASIA: PAPUA 62 DEAD, DUTERTE TRIAL & KIM RETURNS -->
     <article class="card">
       <div class="art-box">
-        <svg viewBox="0 0 314 138" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 314 142" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="afSea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#1E170E"/>
-              <stop offset="100%" stop-color="#352513"/>
+            <linearGradient id="seBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#141625"/>
+              <stop offset="100%" stop-color="#281E2E"/>
             </linearGradient>
-            <radialGradient id="afHeat" cx="48%" cy="66%" r="48%">
-              <stop offset="0%" stop-color="#E84E35" stop-opacity="0.58"/>
-              <stop offset="100%" stop-color="#352513" stop-opacity="0"/>
-            </radialGradient>
           </defs>
-          <rect width="314" height="138" fill="url(#afSea)"/>
+          <rect width="314" height="142" fill="url(#seBg)"/>
 
-          <!-- Subtle Grid -->
-          <g stroke="#E3B364" stroke-opacity="0.14" stroke-width="0.9">
-            <line x1="0" y1="46" x2="314" y2="46"/>
-            <line x1="0" y1="92" x2="314" y2="92"/>
-            <line x1="104" y1="0" x2="104" y2="138"/>
-            <line x1="208" y1="0" x2="208" y2="138"/>
+          <!-- Left Half: Papua Archipelago & 62 Dead Crisis Pulse -->
+          <rect x="0" y="0" width="168" height="142" fill="#0E2133" opacity="0.82"/>
+          <path d="M12,78 L46,66 L84,78 L120,84 L154,106 L136,116 L98,104 L68,106 L34,94 Z" fill="#DED2BA" opacity="0.42" stroke="#EAE0CC" stroke-width="1.2"/>
+          <circle cx="92" cy="90" r="24" fill="#E34334" opacity="0.28"/>
+          <circle cx="92" cy="90" r="11" fill="#E34334" opacity="0.55"/>
+          <circle cx="92" cy="90" r="4.8" fill="#FF7769" stroke="#FFFFFF" stroke-width="1.4"/>
+
+          <rect x="8" y="8" width="150" height="44" fill="#1F0B0F" fill-opacity="0.94" stroke="#F04D3E" stroke-width="1.4" rx="3"/>
+          <text x="83" y="21.5" text-anchor="middle" fill="#FFA196" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">PAPUA, INDONESIA</text>
+          <text x="83" y="44" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="22" font-weight="700">62 DEAD</text>
+
+          <line x1="168" y1="8" x2="168" y2="134" stroke="#E5C07B" stroke-width="1" stroke-dasharray="3 3" opacity="0.48"/>
+
+          <!-- Right Half: Manila & Hague Golden Scales of Justice -->
+          <g transform="translate(241, 52)">
+            <rect x="-2.4" y="4" width="4.8" height="58" fill="#E8B84B"/>
+            <path d="M-20,62 L20,62 L15,56 L-15,56 Z" fill="#D4952B"/>
+            <rect x="-40" y="10" width="80" height="3.8" rx="1.5" fill="#F2C864"/>
+            <line x1="-34" y1="13" x2="-43" y2="38" stroke="#F0C76B" stroke-width="1.4"/>
+            <line x1="-34" y1="13" x2="-25" y2="38" stroke="#F0C76B" stroke-width="1.4"/>
+            <path d="M-46,38 Q-34,49 -22,38 Z" fill="#E5AE3C"/>
+            <line x1="34" y1="13" x2="25" y2="38" stroke="#F0C76B" stroke-width="1.4"/>
+            <line x1="34" y1="13" x2="43" y2="38" stroke="#F0C76B" stroke-width="1.4"/>
+            <path d="M22,38 Q34,49 46,38 Z" fill="#E5AE3C"/>
           </g>
 
-          <!-- Full-Bleed Northeast Africa / Egypt / Sudan / Horn & Red Sea Silhouette -->
-          <path d="M26,4 L156,4 L172,34 L194,64 L244,82 L222,116 L180,136 L114,136 L68,116 L36,78 Z" fill="#C9A875" opacity="0.34" stroke="#E5C07B" stroke-width="1.4"/>
-          <!-- Arabian Coast Across Red Sea -->
-          <path d="M204,4 L314,4 L314,76 L248,66 L216,32 Z" fill="#C9A875" opacity="0.18" stroke="#E5C07B" stroke-width="1"/>
-
-          <!-- Glowing Cyan Nile Ribbon -->
-          <path d="M134,8 Q144,42 132,74 Q124,104 134,134" fill="none" stroke="#53C7D6" stroke-width="2.4" opacity="0.86"/>
-
-          <!-- Horn/Sudan Crisis Glow -->
-          <rect width="314" height="138" fill="url(#afHeat)"/>
-
-          <!-- Cairo Diplomatic Hub Ring -->
-          <g transform="translate(138, 26)">
-            <circle r="13" fill="#F0B13D" opacity="0.28"/>
-            <circle r="5.5" fill="#F6CA64" stroke="#1E170E" stroke-width="1.4"/>
-            <text x="16" y="4" fill="#FCE097" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700">CAIRO</text>
-          </g>
-
-          <!-- Sudan Epicenter Pulse -->
-          <g transform="translate(148, 86)">
-            <circle r="24" fill="none" stroke="#F05646" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <circle r="11" fill="#E34334" opacity="0.5"/>
-            <circle r="5" fill="#FF7363" stroke="#FFF7F2" stroke-width="1.4"/>
-          </g>
-
-          <!-- Clean Graphic 4-Arc Broken Quad Symbol (Bottom Right — Pure Iconography!) -->
-          <g transform="translate(262, 100)">
-            <path d="M-20,-10 A22,22 0 0,1 -2,-22" fill="none" stroke="#62B6CB" stroke-width="4.5" stroke-linecap="round"/>
-            <path d="M6,-21 A22,22 0 0,1 21,-5" fill="none" stroke="#52C99A" stroke-width="4.5" stroke-linecap="round"/>
-            <path d="M20,6 A22,22 0 0,1 2,22" fill="none" stroke="#F0B13D" stroke-width="4.5" stroke-linecap="round"/>
-            <!-- Detached 4th Arc (UAE Exits) -->
-            <path d="M-12,24 A22,22 0 0,1 -26,8" fill="none" stroke="#E84B3C" stroke-width="4.5" stroke-dasharray="4 3" stroke-linecap="round"/>
-            <text x="0" y="4" text-anchor="middle" fill="#FCE8C5" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700">QUAD</text>
-          </g>
-
-          <!-- Clean Single Badge -->
-          <rect x="8" y="8" width="120" height="24" fill="#9A6011" rx="2"/>
-          <text x="68" y="24" text-anchor="middle" fill="#FFF9F0" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" letter-spacing="0.05em">SUDAN · CAIRO</text>
+          <rect x="176" y="8" width="130" height="23" fill="#1A4875" rx="2"/>
+          <text x="241" y="23.5" text-anchor="middle" fill="#FFF9F0" font-family="IBM Plex Mono, monospace" font-size="10.8" font-weight="700">MANILA · HAGUE</text>
         </svg>
       </div>
       <div class="copy">
-        <div class="eyebrow ochre"><span class="dot"></span>AFRICA · DIPLOMACY &amp; CRISIS</div>
-        <h3 class="headline">UAE Exits Sudan Quad;<br>Horn Famine Alert</h3>
-        <p class="deck">UAE leaves 4-nation Sudan Quad as 20+ nations meet in Cairo on ceasefire; UN warns famine alarms flash red across Sudan &amp; Somalia.</p>
+        <div class="eyebrow navy"><span class="dot"></span>ASIA-PACIFIC · UNREST &amp; POLITICS</div>
+        <h2 class="headline">Papua Toll Hits 62;<br>Duterte Stand &amp; Kim Home</h2>
+        <p class="deck">Indonesian police put Papua unrest toll at 62; VP Sara Duterte testifies in Manila Senate trial as father faces ICC; Kim returns from China.</p>
       </div>
     </article>
 
     <div class="v-rule"></div>
 
-    <!-- 7. AMERICAS: DOORDASH AI BREACH & REGIONAL TRADE -->
+    <!-- 8. UNITED NATIONS: 148-NATION NUCLEAR DISARMAMENT VOTE -->
     <article class="card">
       <div class="art-box">
-        <svg viewBox="0 0 314 138" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 314 142" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="amSea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0B2222"/>
-              <stop offset="100%" stop-color="#143D38"/>
+            <linearGradient id="unBg8" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0B2E3D"/>
+              <stop offset="100%" stop-color="#154F61"/>
             </linearGradient>
           </defs>
-          <rect width="314" height="138" fill="url(#amSea)"/>
+          <rect width="314" height="142" fill="url(#unBg8)"/>
 
-          <!-- Subtle Grid -->
-          <g stroke="#5EC9AD" stroke-opacity="0.14" stroke-width="0.9">
-            <line x1="0" y1="46" x2="314" y2="46"/>
-            <line x1="0" y1="92" x2="314" y2="92"/>
-            <line x1="104" y1="0" x2="104" y2="138"/>
-            <line x1="208" y1="0" x2="208" y2="138"/>
-          </g>
+          <!-- Left-Center Full UNGA Voting Hemicycle -->
+          <g transform="translate(106, 128)">
+            <path d="M-78,0 A78,74 0 0,1 66,-41" fill="none" stroke="#53DCE6" stroke-width="11"/>
+            <path d="M67,-38 A78,74 0 0,1 76,-11" fill="none" stroke="#EAB84A" stroke-width="11"/>
+            <path d="M77,-8 A78,74 0 0,1 78,0" fill="none" stroke="#E34B3C" stroke-width="11"/>
+            <path d="M-59,0 A59,56 0 0,1 50,-31" fill="none" stroke="#8CF0F7" stroke-width="5.5" stroke-dasharray="4 3"/>
+            <path d="M52,-28 A59,56 0 0,1 58,-9" fill="none" stroke="#F4CF74" stroke-width="5.5" stroke-dasharray="4 3"/>
+            <line x1="-84" y1="2" x2="84" y2="2" stroke="#78D4DE" stroke-width="1.2" opacity="0.45"/>
 
-          <!-- Stylized Americas Silhouette (North, Central & South America) -->
-          <g fill="#D7E5DB" opacity="0.24" stroke="#7AD6BE" stroke-width="1.2">
-            <path d="M58,8 L142,10 L166,28 L152,48 L128,62 L116,74 L132,82 L112,78 L92,62 L76,42 L56,26 Z"/>
-            <path d="M132,82 L162,88 L184,104 L172,126 L152,136 L142,122 L136,102 Z"/>
-          </g>
-
-          <!-- Trade Arc Linking Caracas & Brasilia -->
-          <path d="M144,86 Q172,82 174,104" fill="none" stroke="#F4C75C" stroke-width="2.4" stroke-dasharray="4 3"/>
-          <circle cx="144" cy="86" r="4" fill="#F4C75C"/>
-          <circle cx="174" cy="104" r="4" fill="#F4C75C"/>
-
-          <!-- Bold Centered Graphic: Cracked Crimson Cyber Shield & AI Circuit Nodes (Right) -->
-          <g transform="translate(238, 72)">
-            <!-- Circuit Radiating Traces -->
-            <g stroke="#50D6AE" stroke-width="1.4" opacity="0.55">
-              <line x1="-54" y1="-20" x2="-34" y2="-20"/><circle cx="-56" cy="-20" r="2.5" fill="#50D6AE"/>
-              <line x1="-58" y1="6" x2="-36" y2="6"/><circle cx="-60" cy="6" r="2.5" fill="#50D6AE"/>
-              <line x1="34" y1="-16" x2="54" y2="-16"/><circle cx="56" cy="-16" r="2.5" fill="#50D6AE"/>
-              <line x1="34" y1="12" x2="54" y2="12"/><circle cx="56" cy="12" r="2.5" fill="#50D6AE"/>
+            <circle cx="0" cy="-22" r="20" fill="#0A2836" stroke="#F2C864" stroke-width="2"/>
+            <g transform="translate(0, -22) rotate(45)">
+              <path d="M0,-11 L3.8,-4.5 L3.8,6.5 L6.5,9.5 L-6.5,9.5 L-3.8,6.5 L-3.8,-4.5 Z" fill="#D4ECF2"/>
             </g>
-            <!-- Crimson Shield -->
-            <path d="M0,-38 L32,-24 L32,8 C32,28 0,44 0,44 C0,44 -32,28 -32,8 L-32,-24 Z" fill="#A82720" stroke="#FF9B8F" stroke-width="2"/>
-            <!-- Crisp Lightning Crack & AI Label -->
-            <polyline points="4,-24 -8,-4 6,-4 -6,22" fill="none" stroke="#FFF6D6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="-13" y1="-35" x2="13" y2="-9" stroke="#E34A3B" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M-27,-8 Q-34,-22 -23,-37" fill="none" stroke="#F2C864" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M27,-8 Q34,-22 23,-37" fill="none" stroke="#F2C864" stroke-width="1.8" stroke-linecap="round"/>
           </g>
 
-          <!-- Clean Prominent Badges -->
-          <rect x="8" y="8" width="110" height="24" fill="#196953" rx="2"/>
-          <text x="63" y="24" text-anchor="middle" fill="#FFF9F0" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" letter-spacing="0.06em">AMERICAS</text>
+          <!-- Clean Big Tally Box (Zero Micro-Text!) -->
+          <g transform="translate(196, 10)">
+            <rect width="110" height="72" fill="#071E29" fill-opacity="0.94" stroke="#53DCE6" stroke-width="1.4" rx="3"/>
+            <text x="55" y="16" text-anchor="middle" fill="#8EEAF2" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">UN PLENARY</text>
+            <text x="55" y="51" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="35" font-weight="700" letter-spacing="-0.03em">148</text>
+            <text x="55" y="65" text-anchor="middle" fill="#F2C864" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">6 NO · 23 ABST</text>
+          </g>
 
-          <rect x="184" y="8" width="122" height="24" fill="#240D10" fill-opacity="0.94" stroke="#F05648" stroke-width="1.3" rx="2"/>
-          <text x="245" y="24" text-anchor="middle" fill="#FF8C80" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.05em">AI CYBER HACK</text>
+          <rect x="196" y="92" width="110" height="36" fill="#181F26" fill-opacity="0.94" stroke="#E89A3C" stroke-width="1.2" rx="3"/>
+          <text x="251" y="108" text-anchor="middle" fill="#F5C36B" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">SAROV FIRE</text>
+          <text x="251" y="122" text-anchor="middle" fill="#FFF7EE" font-family="IBM Plex Mono, monospace" font-size="10.2" font-weight="700">5 DEAD</text>
+
+          <rect x="8" y="8" width="124" height="23" fill="#145B6E" rx="2"/>
+          <text x="70" y="23.5" text-anchor="middle" fill="#FFF9F0" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" letter-spacing="0.06em">UN · NUCLEAR</text>
         </svg>
       </div>
       <div class="copy">
-        <div class="eyebrow forest"><span class="dot"></span>AMERICAS · CYBER &amp; DIPLOMACY</div>
-        <h3 class="headline">DoorDash AI Breach;<br>Americas Trade Talks</h3>
-        <p class="deck">DoorDash discloses cyberattack using automated AI tools; Brazil &amp; Venezuela restart trade talks; U.S. markets brace for Nov payrolls.</p>
+        <div class="eyebrow teal"><span class="dot"></span>UNITED NATIONS · NUCLEAR SECURITY</div>
+        <h2 class="headline">148 Nations Back UN<br>Nuclear-Free Vote</h2>
+        <p class="deck">UN General Assembly adopts Japan-led disarmament resolution (148–6, 23 abst.); Russia confirms 5 dead in non-nuclear Sarov institute fire.</p>
       </div>
     </article>
 
     <div class="v-rule"></div>
 
-    <!-- 8. UNITED NATIONS & GLOBAL: 148-6 NUCLEAR-FREE VOTE & CLIMATE -->
+    <!-- 9. GLOBAL CLIMATE: RECORD 2026-27 EL NINO & OECD RISK OUTLOOK -->
     <article class="card">
       <div class="art-box">
-        <svg viewBox="0 0 314 138" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 314 142" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="unBg9" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0A2C3B"/>
-              <stop offset="100%" stop-color="#155063"/>
+            <linearGradient id="pac9" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0B2A42"/>
+              <stop offset="50%" stop-color="#144468"/>
+              <stop offset="100%" stop-color="#0A263D"/>
             </linearGradient>
-            <radialGradient id="unHalo9" cx="50%" cy="76%" r="58%">
-              <stop offset="0%" stop-color="#50D2E0" stop-opacity="0.34"/>
-              <stop offset="100%" stop-color="#0A2C3B" stop-opacity="0"/>
+            <radialGradient id="nino9" cx="72%" cy="54%" r="60%">
+              <stop offset="0%" stop-color="#FFF2A8" stop-opacity="0.98"/>
+              <stop offset="25%" stop-color="#FF9B26" stop-opacity="0.96"/>
+              <stop offset="55%" stop-color="#DD3824" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#144468" stop-opacity="0"/>
             </radialGradient>
           </defs>
-          <rect width="314" height="138" fill="url(#unBg9)"/>
-          <rect width="314" height="138" fill="url(#unHalo9)"/>
+          <rect width="314" height="142" fill="url(#pac9)"/>
 
-          <!-- Full-Bleed Semicircular UNGA Voting Hemicycle -->
-          <g transform="translate(157, 130)">
-            <path d="M-98,0 A98,92 0 0,1 82,-50" fill="none" stroke="#53DCE6" stroke-width="13"/>
-            <path d="M84,-46 A98,92 0 0,1 96,-14" fill="none" stroke="#EAB84A" stroke-width="13"/>
-            <path d="M97,-10 A98,92 0 0,1 98,0" fill="none" stroke="#E34B3C" stroke-width="13"/>
-
-            <path d="M-76,0 A76,71 0 0,1 64,-38" fill="none" stroke="#8CF0F7" stroke-width="6.5" stroke-dasharray="5 3.5"/>
-            <path d="M66,-35 A76,71 0 0,1 75,-11" fill="none" stroke="#F4CF74" stroke-width="6.5" stroke-dasharray="5 3.5"/>
-
-            <!-- Central Disarmament Peace Emblem -->
-            <circle cx="0" cy="-24" r="23" fill="#092634" stroke="#F2C864" stroke-width="2.2"/>
-            <g transform="translate(0, -24) rotate(45)">
-              <path d="M0,-13 L4.5,-5 L4.5,7.5 L7.5,11 L-7.5,11 L-4.5,7.5 L-4.5,-5 Z" fill="#D4ECF2"/>
-            </g>
-            <line x1="-15" y1="-39" x2="15" y2="-9" stroke="#E34A3B" stroke-width="4" stroke-linecap="round"/>
-            <path d="M-31,-9 Q-40,-24 -27,-42" fill="none" stroke="#F2C864" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M31,-9 Q40,-24 27,-42" fill="none" stroke="#F2C864" stroke-width="2.2" stroke-linecap="round"/>
+          <g stroke="#7EC4DB" stroke-opacity="0.2" stroke-width="0.9" fill="none">
+            <line x1="0" y1="36" x2="314" y2="36"/>
+            <line x1="0" y1="110" x2="314" y2="110"/>
+            <line x1="78" y1="0" x2="78" y2="142"/>
+            <line x1="156" y1="0" x2="156" y2="142"/>
+            <line x1="234" y1="0" x2="234" y2="142"/>
           </g>
 
-          <!-- Clean Prominent Badges -->
-          <rect x="8" y="8" width="122" height="24" fill="#145B6E" rx="2"/>
-          <text x="69" y="24" text-anchor="middle" fill="#FFF9F0" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.06em">UN ASSEMBLY</text>
+          <ellipse cx="190" cy="78" rx="112" ry="33" fill="url(#nino9)"/>
+          <path d="M276,60 C222,56 156,62 108,76 C96,81 102,88 132,91 C178,96 238,98 278,88" fill="none" stroke="#F6C85F" stroke-width="1.5" opacity="0.88"/>
+          <path d="M274,68 C230,66 182,71 152,79 C172,86 228,88 274,81" fill="none" stroke="#FFF4BF" stroke-width="1.4" opacity="0.92"/>
 
-          <rect x="196" y="8" width="110" height="36" fill="#071D28" fill-opacity="0.94" stroke="#53DCE6" stroke-width="1.5" rx="3"/>
-          <text x="251" y="34" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="700">148–6</text>
+          <line x1="0" y1="78" x2="314" y2="78" stroke="#FBF8F1" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.88"/>
+          <text x="8" y="73" fill="#E8F5FA" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700">0° EQUATOR</text>
+
+          <path d="M0,12 L22,20 L34,38 L20,56 L0,64 Z" fill="#DFD2BA" stroke="#0C2236" stroke-width="1.1"/>
+          <path d="M0,96 L28,100 L46,116 L34,134 L0,130 Z" fill="#DFD2BA" stroke="#0C2236" stroke-width="1.1"/>
+          <path d="M314,8 L266,18 L254,36 L268,54 L286,66 L272,84 L266,106 L280,130 L314,140 Z" fill="#DFD2BA" stroke="#0C2236" stroke-width="1.1"/>
+
+          <!-- Credible Grounded WMO Stamp (No Outlier Number!) -->
+          <rect x="8" y="8" width="152" height="44" fill="#0C1826" fill-opacity="0.94" stroke="#F5A631" stroke-width="1.4" rx="3"/>
+          <text x="84" y="21.5" text-anchor="middle" fill="#F6C96E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700">WMO TRACKING</text>
+          <text x="84" y="42.5" text-anchor="middle" fill="#FF7345" font-family="IBM Plex Mono, monospace" font-size="17" font-weight="700">SUPER EL NIÑO</text>
+
+          <rect x="8" y="114" width="194" height="20" fill="#091622" fill-opacity="0.92" rx="2"/>
+          <text x="105" y="127.5" text-anchor="middle" fill="#FBF8F1" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" letter-spacing="0.04em">STRONGEST SINCE 1950 · OECD</text>
         </svg>
       </div>
       <div class="copy">
-        <div class="eyebrow teal"><span class="dot"></span>UNITED NATIONS · GLOBAL</div>
-        <h3 class="headline">148 Nations Back UN<br>Nuclear-Free Vote</h3>
-        <p class="deck">UN General Assembly adopts Japan-led disarmament resolution (148–6, 23 abst.); WMO tracks record El Niño; OECD flags AI market risk.</p>
+        <div class="eyebrow ochre"><span class="dot"></span>GLOBAL · CLIMATE &amp; OUTLOOK</div>
+        <h2 class="headline">Record El Niño Nears<br>Peak; OECD Risk Alert</h2>
+        <p class="deck">WMO Dec 4 tracking flags strongest El Niño since 1950, raising flood &amp; drought risk; OECD sees 3.2% global growth but warns of AI crash risks.</p>
       </div>
     </article>
 
@@ -950,8 +876,8 @@
 
   <!-- ==================== FOOTER COLOPHON ==================== -->
   <footer class="footer">
-    <span class="strong">FRIDAY, 4 DECEMBER 2026 · ALL SIX INHABITED CONTINENTS COVERED</span>
-    <span>VERIFIED OFFICIAL &amp; WIRE SOURCES · UN · WMO · OECD · RBI · AP · AFP · GUARDIAN</span>
+    <span class="strong">FRIDAY, 4 DECEMBER 2026 · ALL EVENTS DATED 4 DEC 2026 ACROSS 6 CONTINENTS</span>
+    <span>SOURCES: UN · WMO · OECD · RBI · MOFA · AP · AFP · GUARDIAN</span>
   </footer>
 
 </div>
